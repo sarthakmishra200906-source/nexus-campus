@@ -1,10 +1,11 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { getTheme } from '../../theme.js'
 import { defaultSiteConfig } from '../../../config/siteConfig.js'
 
 function RoleMenu({ label, action, roles, mode, theme, openMenu, setOpenMenu, onNavigate }) {
   const isOpen = openMenu === action
+  const menuId = useId()
 
   return (
     <div
@@ -12,10 +13,14 @@ function RoleMenu({ label, action, roles, mode, theme, openMenu, setOpenMenu, on
       className="relative"
       onMouseEnter={() => setOpenMenu(action)}
       onMouseLeave={() => setOpenMenu((current) => current === action ? null : current)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpenMenu(null)
+      }}
     >
       <button
         type="button"
         aria-haspopup="menu"
+        aria-controls={menuId}
         aria-expanded={isOpen}
         onClick={() => setOpenMenu(action)}
         className={`flex cursor-pointer items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 ${theme.focusOutline} ${theme.controlText} ${theme.controlHover}`}
@@ -25,20 +30,20 @@ function RoleMenu({ label, action, roles, mode, theme, openMenu, setOpenMenu, on
           <path d="m5 7.5 5 5 5-5" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.7" />
         </svg>
       </button>
-      <div className={`${isOpen ? 'block' : 'hidden'} z-50 mt-1 w-full rounded-xl border p-2 md:absolute md:left-0 md:top-full md:mt-2 md:w-56 md:shadow-xl ${theme.menuSurface}`} role="menu">
+      <div id={menuId} className={`${isOpen ? 'block' : 'hidden'} z-50 mt-1 w-full rounded-xl border p-2 md:absolute md:left-0 md:top-full md:mt-0 md:w-56 md:shadow-xl ${theme.menuSurface}`} role="menu">
         <p className={`px-3 py-2 text-xs font-semibold uppercase tracking-wide ${theme.menuHeading}`}>
           {label} as
         </p>
         {roles.map((role) => (
-          <a
+          <Link
             key={role.value}
-            href={`/${action}?role=${role.value}`}
+            to={`/${action}?role=${encodeURIComponent(role.value)}`}
             onClick={onNavigate}
             role="menuitem"
             className={`block rounded-lg px-3 py-2 text-sm transition focus-visible:outline-none ${theme.menuText} ${theme.menuHover}`}
           >
             {role.label}
-          </a>
+          </Link>
         ))}
       </div>
     </div>
@@ -91,8 +96,8 @@ export default function Navbar({
               {label}
             </Link>
           ))}
-          <RoleMenu label={content.loginLabel} action="login" roles={content.roles} mode={mode} theme={theme} openMenu={openRoleMenu} setOpenMenu={setOpenRoleMenu} />
-          <RoleMenu label={content.registerLabel} action="register" roles={content.roles} mode={mode} theme={theme} openMenu={openRoleMenu} setOpenMenu={setOpenRoleMenu} />
+          <RoleMenu label={content.loginLabel} action="login" roles={content.roles} mode={mode} theme={theme} openMenu={openRoleMenu} setOpenMenu={setOpenRoleMenu} onNavigate={closeMenu} />
+          <RoleMenu label={content.registerLabel} action="register" roles={content.roles} mode={mode} theme={theme} openMenu={openRoleMenu} setOpenMenu={setOpenRoleMenu} onNavigate={closeMenu} />
         </div>
 
         <div className="flex items-center gap-2">
