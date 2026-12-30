@@ -42,7 +42,7 @@ function devSiteConfigPlugin() {
         const host = request.headers.host || ''
         const hostname = host.startsWith('[')
           ? host.slice(1, host.indexOf(']'))
-          : host.replace(/:\d+$/, '')
+          : host.replace(/:\\d+$/, '')
 
         if (
           !loopbackAddresses.has(request.socket.remoteAddress)
@@ -119,6 +119,7 @@ function devSiteConfigPlugin() {
 }
 
 export default defineConfig({
+  base: process.env.GITHUB_ACTIONS ? '/nexus-campus/' : '/',
   plugins: [
     react(),
     tailwindcss(),
