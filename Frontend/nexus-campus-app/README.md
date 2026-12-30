@@ -1,16 +1,36 @@
-# React + Vite
+# Nexus Campus Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+The Nexus Campus frontend uses React, Vite, React Router, and Tailwind CSS.
 
-Currently, two official plugins are available:
+## Development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```powershell
+npm install
+npm run dev
+```
 
-## React Compiler
+Vite prints the local URL (normally `http://localhost:5173`).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Local content editor
 
-## Expanding the Oxlint configuration
+Open `/admin` on the local Vite URL. It edits landing-page sections, Navbar and Footer content, Contact, FAQ, and Privacy Policy. Saving writes structured data to `src/config/siteConfig.json`; Vite refreshes the running site when the file changes.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+The editor and `/__dev-config` write endpoint only run in development and accept local requests. Do not expose this workflow as a production admin portal.
+
+Content fields render as text; they do not accept HTML or Tailwind classes. Edit visual styling in `src/shared/theme.js` and the relevant component classes. Review the JSON diff before committing content edits.
+
+## Source layout
+
+- `src/app`: app shell and routes
+- `src/config`: website content defaults and validation
+- `src/features/landing`: landing-page sections
+- `src/features/public`: public information pages
+- `src/features/admin`: local development content editor
+- `src/shared`: reusable UI, layout components, and theme tokens
+
+## Checks
+
+```powershell
+npm run lint
+npm run build
+```

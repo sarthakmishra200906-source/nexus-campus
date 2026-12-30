@@ -1,0 +1,232 @@
+{
+  "brand": {
+    "first": "Nexus",
+    "second": "Campus"
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "About",
+        "to": "/#about"
+      },
+      {
+        "label": "Features",
+        "to": "/#features"
+      }
+    ],
+    "loginLabel": "Login",
+    "registerLabel": "Register",
+    "roles": [
+      {
+        "label": "Student",
+        "value": "student"
+      },
+      {
+        "label": "Teacher",
+        "value": "teacher"
+      },
+      {
+        "label": "Batch Coordinator",
+        "value": "batch-coordinator"
+      }
+    ]
+  },
+  "footer": {
+    "tagline": "A shared space for the people who make campus life happen.",
+    "copyrightText": "© {year} Nexus Campus",
+    "links": [
+      {
+        "label": "About",
+        "href": "/#about"
+      },
+      {
+        "label": "FAQ",
+        "href": "/faq"
+      },
+      {
+        "label": "Contact us",
+        "href": "/contact"
+      },
+      {
+        "label": "Privacy policy",
+        "href": "/privacy"
+      },
+      {
+        "label": "Terms and conditions",
+        "href": "/terms"
+      }
+    ]
+  },
+  "landing": {
+    "hero": {
+      "eyebrow": "Nexus Campus",
+      "slides": [
+        {
+          "id": "campus-1",
+          "title": "Your campus, all in one place.",
+          "description": "A welcoming space for students, teachers, and batch coordinators.",
+          "alt": "",
+          "image": null,
+          "interval": 2000
+        },
+        {
+          "id": "campus-2",
+          "title": "A stronger campus community.",
+          "description": "A shared place for the people who make campus life happen.",
+          "alt": "",
+          "image": null,
+          "interval": 4000
+        },
+        {
+          "id": "campus-3",
+          "title": "Stay connected to campus.",
+          "description": "Nexus Campus brings your campus community together.",
+          "alt": "",
+          "image": null,
+          "interval": 6000
+        }
+      ]
+    },
+    "about": {
+      "eyebrow": "About Nexus Campus",
+      "title": "A shared space for campus life.",
+      "description": "Nexus Campus brings students, teachers, and batch coordinators into one welcoming community, making it easier to stay connected beyond the classroom.",
+      "rolesHeading": "Made for your campus",
+      "roles": [
+        {
+          "name": "Students",
+          "description": "A place to feel part of your campus community."
+        },
+        {
+          "name": "Teachers",
+          "description": "A way to stay connected with the people you teach."
+        },
+        {
+          "name": "Batch coordinators",
+          "description": "A shared space to bring your batch together."
+        }
+      ]
+    },
+    "features": {
+      "eyebrow": "Campus portals",
+      "title": "A space for every campus role.",
+      "description": "Explore the student, teacher, and batch coordinator portals, each shaped around the needs of its community.",
+      "portals": [
+        {
+          "id": "student",
+          "initials": "S",
+          "role": "For students",
+          "title": "Student portal",
+          "description": "A helpful place to keep up with campus life and stay connected.",
+          "features": [
+            "Campus updates and notices",
+            "Course and learning resources",
+            "Connections with teachers and peers"
+          ]
+        },
+        {
+          "id": "teacher",
+          "initials": "T",
+          "role": "For teachers",
+          "title": "Teacher portal",
+          "description": "A clear space to share information and connect with students.",
+          "features": [
+            "Class information and resources",
+            "Announcements for students",
+            "A home for teaching materials"
+          ]
+        },
+        {
+          "id": "batch-coordinator",
+          "initials": "BC",
+          "role": "For batch coordinators",
+          "title": "Batch coordinator portal",
+          "description": "Tools to help keep your batch informed and organized.",
+          "features": [
+            "Batch-wide updates",
+            "Dates and activity coordination",
+            "Important messages in one place"
+          ]
+        }
+      ]
+    },
+    "whyUs": {
+      "eyebrow": "Why Nexus Campus",
+      "title": "Campus life works better together.",
+      "description": "A campus is made of many roles and perspectives. Nexus Campus is designed to give them a shared place to connect.",
+      "reasons": [
+        {
+          "id": "campus-focused",
+          "title": "Made for campus roles",
+          "description": "Student, teacher, and coordinator portals are shaped around the people who use them."
+        },
+        {
+          "id": "connected",
+          "title": "One shared community",
+          "description": "Bring campus communication and everyday connections into one welcoming space."
+        },
+        {
+          "id": "straightforward",
+          "title": "Simple to find your way",
+          "description": "Clear role choices help each person find the right place to get started."
+        }
+      ]
+    }
+  },
+  "contact": {
+    "eyebrow": "Get in touch",
+    "title": "Contact Nexus Campus",
+    "intro": "Need help with campus access or a portal? For now, contact your campus administrator or batch coordinator, who can direct your question to the right place.",
+    "supportCard": {
+      "eyebrow": "Support details",
+      "title": "Official contact details are coming soon",
+      "description": "A Nexus Campus support email or contact form will be added here once the team provides the correct details."
+    }
+  },
+  "faq": {
+    "eyebrow": "Help",
+    "title": "Frequently asked questions",
+    "intro": "",
+    "items": [
+      {
+        "question": "Who is Nexus Campus for?",
+        "answer": "Nexus Campus is being designed for students, teachers, and batch coordinators."
+      },
+      {
+        "question": "How do I choose a portal?",
+        "answer": "Use Login or Register in the navigation and choose the role that matches your campus responsibilities."
+      },
+      {
+        "question": "Who can help with campus access?",
+        "answer": "Contact your campus administrator or batch coordinator for institution-specific access questions."
+      },
+      {
+        "question": "what abot",
+        "answer": "hii"
+      }
+    ]
+  },
+  "privacy": {
+    "eyebrow": "Draft for review",
+    "title": "Privacy policy",
+    "intro": "This starter policy explains the topics a final Nexus Campus privacy policy should cover. Confirm the actual data practices and update this page before launch.",
+    "sections": [
+      {
+        "heading": "Information and purpose",
+        "body": "Describe the information the service collects, why it is needed, and how it supports campus accounts and portal features."
+      },
+      {
+        "heading": "Access and sharing",
+        "body": "Explain which campus roles can see information, when it may be shared with the institution or service providers, and how access is managed."
+      },
+      {
+        "heading": "Retention and choices",
+        "body": "Add the retention periods, available account and data choices, and the process for asking privacy questions."
+      },
+      {
+        "heading": "Contact",
+        "body": "Add the official privacy contact and policy effective date before publishing this policy."
+      }
+    ]
+  }
+}
