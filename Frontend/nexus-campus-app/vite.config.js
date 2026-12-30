@@ -42,7 +42,7 @@ function devSiteConfigPlugin() {
         const host = request.headers.host || ''
         const hostname = host.startsWith('[')
           ? host.slice(1, host.indexOf(']'))
-          : host.replace(/:\\d+$/, '')
+          : host.replace(/:\d+$/, '')
 
         if (
           !loopbackAddresses.has(request.socket.remoteAddress)
@@ -105,7 +105,7 @@ function devSiteConfigPlugin() {
                 sendJson(response, 413, { error: error.message })
                 return
               }
-              server.config.logger.error(`Could not save the development site config: ${error.message}`)
+              server.config.logger.error(`Could not save the site content config: ${error.message}`)
               sendJson(response, 500, { error: 'Could not save the site content config.' })
             })
           return
