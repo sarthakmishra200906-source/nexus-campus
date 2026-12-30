@@ -7,6 +7,8 @@ import TermsAndConditionsPage from '../features/public/pages/TermsAndConditionsP
 import PrivacyPolicyPage from '../features/public/pages/PrivacyPolicyPage.jsx'
 import ContactPage from '../features/public/pages/ContactPage.jsx'
 import FAQPage from '../features/public/pages/FAQPage.jsx'
+import AuthPage from '../features/auth/pages/AuthPage.jsx'
+import PortalWorkInProgressPage from '../features/portals/pages/PortalWorkInProgressPage.jsx'
 import { getTheme } from '../shared/theme.js'
 import { defaultSiteConfig, mergeSiteConfig } from '../config/siteConfig.js'
 
@@ -38,8 +40,11 @@ function AppContent({
   footerLinks,
   copyrightText,
   siteConfig,
+  onLogin,
+  onRegister,
 }) {
-  const { pathname } = useLocation()
+  const location = useLocation()
+  const { pathname } = location
   const path = pathname.replace(/\/+$/, '') || '/'
 
   if (path === '/admin') {
@@ -49,6 +54,11 @@ function AppContent({
         <AdminContentPage />
       </Suspense>
     )
+  }
+
+  if (path.startsWith('/portal/')) {
+    const name = typeof location.state?.name === 'string' ? location.state.name : 'there'
+    return <PortalWorkInProgressPage mode={mode} theme={theme} name={name} />
   }
 
   return (
@@ -69,6 +79,32 @@ function AppContent({
           <Route path="/privacy" element={<PrivacyPolicyPage mode={mode} theme={theme} content={siteConfig.privacy} />} />
           <Route path="/contact" element={<ContactPage mode={mode} theme={theme} content={siteConfig.contact} />} />
           <Route path="/faq" element={<FAQPage mode={mode} theme={theme} content={siteConfig.faq} />} />
+          <Route
+            path="/login"
+            element={(
+              <AuthPage
+                variant="login"
+                mode={mode}
+                theme={theme}
+                roles={siteConfig.navbar.roles}
+                onLogin={onLogin}
+                onRegister={onRegister}
+              />
+            )}
+          />
+          <Route
+            path="/register"
+            element={(
+              <AuthPage
+                variant="register"
+                mode={mode}
+                theme={theme}
+                roles={siteConfig.navbar.roles}
+                onLogin={onLogin}
+                onRegister={onRegister}
+              />
+            )}
+          />
           <Route path="*" element={<LandingPage mode={mode} theme={theme} content={siteConfig.landing} />} />
         </Routes>
       </main>
@@ -99,6 +135,8 @@ export default function App({
   footerLinks,
   copyrightText,
   siteConfig: siteConfigOverrides,
+  onLogin,
+  onRegister,
 }) {
   const [mode, setMode] = useState(getInitialMode)
   const isDark = mode === 'dark'
@@ -115,7 +153,7 @@ export default function App({
   }
 
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <ScrollHandler />
       <AppContent
         mode={mode}
@@ -126,6 +164,8 @@ export default function App({
         footerLinks={footerLinks}
         copyrightText={copyrightText}
         siteConfig={siteConfig}
+        onLogin={onLogin}
+        onRegister={onRegister}
       />
     </BrowserRouter>
   )

@@ -118,10 +118,11 @@ function devSiteConfigPlugin() {
   }
 }
 
-export default defineConfig({
+export default defineConfig(({ command }) => ({
+  base: command === 'build' ? '/nexus-campus/' : '/',
   plugins: [
     react(),
     tailwindcss(),
     devSiteConfigPlugin(),
   ],
-})
+}))
