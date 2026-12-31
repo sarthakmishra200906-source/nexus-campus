@@ -67,7 +67,7 @@ function RoleMenu({
 
       <div
         id={menuId}
-        className={`${isOpen ? 'block' : 'hidden'} z-50 mt-2 w-full border border-[#E4E9E4] bg-white p-2 shadow-lg dark:border-[#2A3B36] dark:bg-[#172522] md:absolute md:left-0 md:top-full md:mt-1 md:w-56`}
+        className={`${isOpen ? 'block' : 'hidden'} z-50 mt-2 w-full border border-[#E4E9E4] bg-white p-2 shadow-lg dark:border-[#2A3B36] dark:bg-[#172522] md:absolute md:left-0 md:top-full md:mt-0 md:w-56`}
         role="menu"
       >
         <p className={`px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] ${theme.menuHeading}`}>
