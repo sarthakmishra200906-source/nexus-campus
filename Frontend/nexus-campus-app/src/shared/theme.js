@@ -1,95 +1,138 @@
+
+
 export const themes = {
   light: {
-    pageBackground: 'bg-slate-50',
-    pageText: 'text-slate-900',
-    focusOutline: 'focus-visible:outline-indigo-600',
-    panelShadow: 'shadow-slate-950/10',
-    featureShadow: 'shadow-slate-950/5',
-    header: 'border-b border-slate-200/80 bg-white/90',
-    controlText: 'text-slate-700',
-    controlHover: 'hover:bg-slate-100 hover:text-indigo-700',
-    menuSurface: 'border-slate-200 bg-white',
-    menuText: 'text-slate-700',
-    menuHeading: 'text-slate-500',
-    menuHover: 'hover:bg-indigo-50 hover:text-indigo-700 focus-visible:bg-indigo-50',
-    mobileMenu: 'border-t border-slate-200 bg-white',
-    pageSurface: 'border-slate-200 bg-white',
-    cardSurface: 'border-slate-200 bg-white',
-    featureSurface: 'border-slate-200 bg-white/80',
-    aboutSurface: 'border-white/80 bg-white/90',
-    insetSurface: 'bg-slate-50',
-    border: 'border-slate-200',
-    textPrimary: 'text-slate-950',
-    textStrong: 'text-slate-900',
-    textBody: 'text-slate-600',
-    textMuted: 'text-slate-500',
-    textSubtle: 'text-slate-400',
-    accent: 'text-indigo-600',
-    accentStrong: 'text-indigo-700',
-    accentHover: 'hover:text-indigo-900',
-    accentSurface: 'bg-indigo-100 text-indigo-700',
-    bullet: 'bg-indigo-600',
-    positive: 'text-emerald-600',
-    marker: 'marker:text-indigo-600',
-    footer: 'border-t border-slate-200 bg-white',
-    footerText: 'text-slate-600',
-    heroGradient: 'bg-gradient-to-br from-indigo-950 via-indigo-800 to-cyan-800',
-    heroOverlay: 'bg-gradient-to-r from-slate-950/85 via-slate-950/45 to-slate-950/10',
+    // Page
+    pageBackground: 'bg-[#F7F5EF]',
+    pageText: 'text-[#1F302E]',
+
+    // Accessibility
+    focusOutline: 'focus-visible:outline-[#D6A85F]',
+
+    // Header and navigation
+    header: 'border-b border-[#E4E9E4] bg-[#F7F5EF]/95',
+    controlText: 'text-[#1F302E]',
+    controlHover: 'hover:bg-[#EAF0EB] hover:text-[#115E59]',
+
+    menuSurface: 'border-[#E4E9E4] bg-white',
+    menuText: 'text-[#1F302E]',
+    menuHeading: 'text-[#71817B]',
+    menuHover: 'hover:bg-[#EAF0EB] hover:text-[#115E59] focus-visible:bg-[#EAF0EB]',
+    mobileMenu: 'border-t border-[#E4E9E4] bg-[#F7F5EF]',
+
+    // Surfaces
+    pageSurface: 'border-[#E4E9E4] bg-white',
+    cardSurface: 'border-[#E4E9E4] bg-white',
+    featureSurface: 'border-[#E4E9E4] bg-white',
+    aboutSurface: 'border-[#E4E9E4] bg-white',
+    insetSurface: 'bg-[#EAF0EB]',
+
+    // Borders and shadows
+    border: 'border-[#E4E9E4]',
+    panelShadow: 'shadow-[#1F302E]/10',
+    featureShadow: 'shadow-[#1F302E]/5',
+
+    // Typography
+    textPrimary: 'text-[#1F302E]',
+    textStrong: 'text-[#1F302E]',
+    textBody: 'text-[#52635D]',
+    textMuted: 'text-[#71817B]',
+    textSubtle: 'text-[#89968F]',
+
+    // Accent
+    accent: 'text-[#115E59]',
+    accentStrong: 'text-[#0D4B47]',
+    accentHover: 'hover:text-[#0D4B47]',
+    accentSurface: 'bg-[#EAF0EB] text-[#115E59]',
+    bullet: 'bg-[#115E59]',
+    positive: 'text-[#26734E]',
+    marker: 'marker:text-[#115E59]',
+
+    // Footer
+    footer: 'bg-[#153D37] text-[#F7F5EF]',
+    footerText: 'text-[#C5D5CC]',
+
+    // Hero
+    heroGradient: 'bg-gradient-to-br from-[#153D37] via-[#104F49] to-[#1F302E]',
+    heroOverlay: 'bg-gradient-to-r from-[#102B28]/90 via-[#102B28]/55 to-[#102B28]/15',
     heroText: 'text-white',
-    heroAccent: 'text-cyan-200',
-    heroBody: 'text-slate-100',
-    heroFade: 'from-slate-50 via-slate-50/50',
+    heroAccent: 'text-[#E7C98F]',
+    heroBody: 'text-[#E9EFEA]',
+    heroFade: 'from-[#F7F5EF] via-[#F7F5EF]/50',
     heroDecorationBorder: 'border-white/10',
-    heroGlow: 'bg-cyan-400/10',
-    heroImageNote: 'border-white/20 bg-slate-950/35 text-white',
+    heroGlow: 'bg-[#D6A85F]/10',
+    heroImageNote: 'border-white/20 bg-[#102B28]/50 text-white',
   },
+
   dark: {
-    pageBackground: 'bg-slate-950',
-    pageText: 'text-white',
-    focusOutline: 'focus-visible:outline-indigo-600',
-    panelShadow: 'shadow-slate-950/10',
-    featureShadow: 'shadow-slate-950/5',
-    header: 'border-b border-slate-800 bg-slate-950/90',
-    controlText: 'text-slate-200',
-    controlHover: 'hover:bg-slate-800 hover:text-indigo-300',
-    menuSurface: 'border-slate-700 bg-slate-900',
-    menuText: 'text-slate-200',
-    menuHeading: 'text-slate-400',
-    menuHover: 'hover:bg-slate-800 hover:text-indigo-300 focus-visible:bg-slate-800',
-    mobileMenu: 'border-t border-slate-800 bg-slate-950',
-    pageSurface: 'border-slate-800 bg-slate-900',
-    cardSurface: 'border-slate-700 bg-slate-950/60',
-    featureSurface: 'border-slate-800 bg-slate-900/80',
-    aboutSurface: 'border-slate-700 bg-slate-900/90',
-    insetSurface: 'bg-slate-800/70',
-    border: 'border-slate-800',
-    textPrimary: 'text-white',
-    textStrong: 'text-white',
-    textBody: 'text-slate-300',
-    textMuted: 'text-slate-400',
-    textSubtle: 'text-slate-400',
-    accent: 'text-indigo-400',
-    accentStrong: 'text-indigo-300',
-    accentHover: 'hover:text-indigo-200',
-    accentSurface: 'bg-indigo-400/15 text-indigo-300',
-    bullet: 'bg-indigo-400',
-    positive: 'text-emerald-400',
-    marker: 'marker:text-indigo-400',
-    footer: 'border-t border-slate-800 bg-slate-950',
-    footerText: 'text-slate-300',
-    heroGradient: 'bg-gradient-to-br from-indigo-950 via-indigo-800 to-cyan-800',
-    heroOverlay: 'bg-gradient-to-r from-slate-950/85 via-slate-950/45 to-slate-950/10',
+    // Page
+    pageBackground: 'bg-[#101C1A]',
+    pageText: 'text-[#E9EFEA]',
+
+    // Accessibility
+    focusOutline: 'focus-visible:outline-[#D6A85F]',
+
+    // Header and navigation
+    header: 'border-b border-[#2A3B36] bg-[#101C1A]/95',
+    controlText: 'text-[#E9EFEA]',
+    controlHover: 'hover:bg-[#20332E] hover:text-[#E7C98F]',
+
+    menuSurface: 'border-[#2A3B36] bg-[#172522]',
+    menuText: 'text-[#E9EFEA]',
+    menuHeading: 'text-[#A4B2AA]',
+    menuHover: 'hover:bg-[#20332E] hover:text-[#E7C98F] focus-visible:bg-[#20332E]',
+    mobileMenu: 'border-t border-[#2A3B36] bg-[#101C1A]',
+
+    // Surfaces
+    pageSurface: 'border-[#2A3B36] bg-[#172522]',
+    cardSurface: 'border-[#2A3B36] bg-[#172522]',
+    featureSurface: 'border-[#2A3B36] bg-[#172522]',
+    aboutSurface: 'border-[#2A3B36] bg-[#172522]',
+    insetSurface: 'bg-[#20332E]',
+
+    // Borders and shadows
+    border: 'border-[#2A3B36]',
+    panelShadow: 'shadow-black/20',
+    featureShadow: 'shadow-black/10',
+
+    // Typography
+    textPrimary: 'text-[#F5F6F1]',
+    textStrong: 'text-[#E9EFEA]',
+    textBody: 'text-[#C2CEC7]',
+    textMuted: 'text-[#A4B2AA]',
+    textSubtle: 'text-[#84968C]',
+
+    // Accent
+    accent: 'text-[#75B9A8]',
+    accentStrong: 'text-[#A4D3C4]',
+    accentHover: 'hover:text-[#D6A85F]',
+    accentSurface: 'bg-[#2D5147] text-[#B9DCCE]',
+    bullet: 'bg-[#75B9A8]',
+    positive: 'text-[#75C49A]',
+    marker: 'marker:text-[#75B9A8]',
+
+    // Footer
+    footer: 'bg-[#153D37] text-[#F7F5EF]',
+    footerText: 'text-[#C5D5CC]',
+
+    // Hero
+    heroGradient: 'bg-gradient-to-br from-[#153D37] via-[#102B28] to-[#101C1A]',
+    heroOverlay: 'bg-gradient-to-r from-[#101C1A]/95 via-[#101C1A]/65 to-[#101C1A]/20',
     heroText: 'text-white',
-    heroAccent: 'text-cyan-200',
-    heroBody: 'text-slate-100',
-    heroFade: 'from-slate-950 via-slate-950/50',
+    heroAccent: 'text-[#D6A85F]',
+    heroBody: 'text-[#D5E0D9]',
+    heroFade: 'from-[#101C1A] via-[#101C1A]/50',
     heroDecorationBorder: 'border-white/10',
-    heroGlow: 'bg-cyan-400/10',
-    heroImageNote: 'border-white/20 bg-slate-950/35 text-white',
+    heroGlow: 'bg-[#D6A85F]/10',
+    heroImageNote: 'border-white/20 bg-[#101C1A]/60 text-white',
   },
 }
 
 export function getTheme(mode = 'dark', overrides = {}) {
   const baseTheme = mode === 'light' ? themes.light : themes.dark
-  return { ...baseTheme, ...overrides }
+
+  return {
+    ...baseTheme,
+    ...overrides,
+  }
 }
