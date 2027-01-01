@@ -26,7 +26,6 @@ export function mergeSiteConfig(overrides) {
       ...defaultSiteConfig.navbar,
       ...(isRecord(overrides.navbar) ? overrides.navbar : {}),
       links: mergeItems(defaultSiteConfig.navbar.links, overrides.navbar?.links),
-      roles: mergeItems(defaultSiteConfig.navbar.roles, overrides.navbar?.roles),
     },
     footer: {
       ...defaultSiteConfig.footer,

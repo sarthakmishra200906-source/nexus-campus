@@ -1,6 +1,6 @@
 # Nexus Campus Frontend
 
-The Nexus Campus frontend uses React, Vite, React Router, and Tailwind CSS.
+The frontend is a React application built with Vite, React Router, and Tailwind CSS. It provides the public landing page, institute application flow, authenticated platform and institute routes, and work-in-progress role pages.
 
 ## Development
 
@@ -11,35 +11,38 @@ npm run dev
 
 Vite prints the local URL (normally `http://localhost:5173`).
 
-## Local content editor
+## User paths
 
-Open `/admin` on the local Vite URL. It edits landing-page sections, Navbar and Footer content, Contact, FAQ, and Privacy Policy. Saving writes structured data to `src/config/siteConfig.json`; Vite refreshes the running site when the file changes.
+- `/` — public landing page; **Institute** opens the registration form and **Admin** opens platform sign-in.
+- `/institute/register` — submit an institute application for super-admin review.
+- `/admin/login` — sign in with platform credentials issued by a super admin.
+- `/admin` — super-admin dashboard; regular admin accounts see a work-in-progress page.
+- `/admin/content` — super-admin-only website content editor.
+- `/institutes/:slug/login` — institute-scoped sign-in link shared with the institute and its users.
+- `/institutes/:slug/portal` — protected institute portal. The account role selects the institute-admin dashboard or the student, teacher, and batch-coordinator work-in-progress page.
+- `/helpdesk` — protected helpdesk work-in-progress page.
 
-The editor and `/__dev-config` write endpoint only run in development and accept local requests. Do not expose this workflow as a production admin portal.
+Institute approval creates a name-based slug and initial institute-admin credentials. Institute admins can issue credentials for students, teachers, and batch coordinators. Their credentials are checked against the institute slug in the sign-in URL; users do not choose a role on the login form.
 
-Content fields render as text; they do not accept HTML or Tailwind classes. Edit visual styling in `src/shared/theme.js` and the relevant component classes. Review the JSON diff before committing content edits.
+## Website content and theme
 
-## Authentication screens
-
-The Navbar provides separate Login and Register role links for students, teachers, and batch coordinators. They reuse one role-aware auth page without asking users to select their role again. The forms include password visibility controls and client-side password confirmation. Optional `onLogin({ role, email, password })` and `onRegister({ role, name, email, password })` props are the backend integration seam. Handlers should resolve only on success and reject with an `Error` on failure. Without `onLogin`, the login form provides a frontend-only preview: it derives a greeting from the email and opens the work-in-progress page, without authenticating, sending, or storing credentials. Registration requires an `onRegister` handler.
-
-## GitHub Pages deployment
-
-The repository workflow builds this app from `main` and deploys `dist` to GitHub Pages. The production Vite base and React Router basename are configured for the `/nexus-campus/` project URL, and the build creates a `404.html` fallback for direct visits to client-side routes.
-
-Enable **Settings → Pages → Build and deployment → Source → GitHub Actions** in the repository. The deployed frontend does not include the local `/admin` editor or its write endpoint; hosted editing would require a separately secured backend or CMS.
+The bundled defaults are in `src/config/siteConfig.json`. A super admin can edit the landing-page and public-site content at `/admin/content`. Content is rendered as text; visual styles and theme tokens are maintained in `src/shared/theme.js` and the relevant components. If the API is unavailable, the public site falls back to bundled content.
 
 ## Source layout
 
-- `src/app`: app shell and routes
-- `src/config`: website content defaults and validation
-- `src/features/auth/components`: reusable auth form controls
-- `src/features/auth/pages`: shared role-aware login/register page
-- `src/features/portals/pages`: shared portal placeholder until role dashboards are built
-- `src/features/landing`: landing-page sections
-- `src/features/public`: public information pages
-- `src/features/admin`: local development content editor
-- `src/shared`: reusable UI, layout components, and theme tokens
+- `src/app` — application shell and route definitions
+- `src/config` — bundled website content and validation
+- `src/features/admin` — super-admin dashboard and content editor
+- `src/features/auth` — session context, login pages, and route guard
+- `src/features/institute` — application form, institute portal, and account management
+- `src/features/landing` — landing-page sections
+- `src/features/public` — contact, FAQ, privacy, and terms pages
+- `src/features/student`, `src/features/teacher`, `src/features/batch-coordinator`, `src/features/helpdesk` — role-specific workspace entry pages
+- `src/shared` — shared components, layout, theme, and app URL helpers
+
+## GitHub Pages
+
+The production Vite base and React Router basename support the `/nexus-campus/` project URL. GitHub Pages serves the static frontend; sign-in and saved content require the app's configured API.
 
 ## Checks
 

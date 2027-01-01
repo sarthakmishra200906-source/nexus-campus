@@ -1,94 +1,9 @@
 
 
-import { useId, useState } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { getTheme } from '../../theme.js'
 import { defaultSiteConfig } from '../../../config/siteConfig.js'
-
-function RoleMenu({
-  label,
-  action,
-  roles,
-  mode,
-  theme,
-  openMenu,
-  setOpenMenu,
-  onNavigate,
-  variant = 'default',
-}) {
-  const isOpen = openMenu === action
-  const menuId = useId()
-
-  const buttonStyle = variant === 'primary'
-    ? 'bg-[#115E59] text-white hover:bg-[#0D4B47] dark:bg-[#2D8A7D] dark:hover:bg-[#3A9B8D]'
-    : `${theme.controlText} hover:text-[#115E59] dark:hover:text-[#D6A85F]`
-
-  return (
-    <div
-      data-mode={mode}
-      className="relative"
-      onMouseEnter={() => setOpenMenu(action)}
-      onMouseLeave={() =>
-        setOpenMenu((current) => current === action ? null : current)
-      }
-      onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) {
-          setOpenMenu(null)
-        }
-      }}
-    >
-      <button
-        type="button"
-        aria-haspopup="menu"
-        aria-controls={menuId}
-        aria-expanded={isOpen}
-        onClick={() =>
-          setOpenMenu((current) => current === action ? null : action)
-        }
-        className={`flex min-h-10 items-center gap-2 px-3 py-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 ${theme.focusOutline} ${buttonStyle} ${variant === 'primary' ? 'px-5' : ''}`}
-      >
-        {label}
-
-        <svg
-          aria-hidden="true"
-          className={`size-3.5 transition-transform ${isOpen ? 'rotate-180' : ''}`}
-          viewBox="0 0 20 20"
-          fill="none"
-        >
-          <path
-            d="m5 7.5 5 5 5-5"
-            stroke="currentColor"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth="1.7"
-          />
-        </svg>
-      </button>
-
-      <div
-        id={menuId}
-        className={`${isOpen ? 'block' : 'hidden'} z-50 mt-2 w-full border border-[#E4E9E4] bg-white p-2 shadow-lg dark:border-[#2A3B36] dark:bg-[#172522] md:absolute md:left-0 md:top-full md:mt-0 md:w-56`}
-        role="menu"
-      >
-        <p className={`px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] ${theme.menuHeading}`}>
-          {label} as
-        </p>
-
-        {roles.map((role) => (
-          <Link
-            key={role.value}
-            to={`/${action}?role=${encodeURIComponent(role.value)}`}
-            onClick={onNavigate}
-            role="menuitem"
-            className={`block border-l-2 border-transparent px-3 py-2.5 text-sm transition-colors hover:border-[#D6A85F] focus-visible:outline-none ${theme.menuText} ${theme.menuHover}`}
-          >
-            {role.label}
-          </Link>
-        ))}
-      </div>
-    </div>
-  )
-}
 
 export default function Navbar({
   mode = 'dark',
@@ -103,11 +18,9 @@ export default function Navbar({
   const links = navigationLinks ?? content.links
 
   const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const [openRoleMenu, setOpenRoleMenu] = useState(null)
 
   const closeMenu = () => {
     setIsMenuOpen(false)
-    setOpenRoleMenu(null)
   }
 
   return (
@@ -168,31 +81,20 @@ export default function Navbar({
               <span className="absolute inset-x-0 -bottom-0.5 h-px origin-left scale-x-0 bg-[#D6A85F] transition-transform duration-200 group-hover:scale-x-100" />
             </Link>
           ))}
-
-          <div className="mx-1 h-7 w-px bg-[#D6DCD5] dark:bg-[#354740]" />
-
-          <RoleMenu
-            label={content.loginLabel}
-            action="login"
-            roles={content.roles}
-            mode={mode}
-            theme={theme}
-            openMenu={openRoleMenu}
-            setOpenMenu={setOpenRoleMenu}
-            onNavigate={closeMenu}
-          />
-
-          <RoleMenu
-            label={content.registerLabel}
-            action="register"
-            roles={content.roles}
-            mode={mode}
-            theme={theme}
-            openMenu={openRoleMenu}
-            setOpenMenu={setOpenRoleMenu}
-            onNavigate={closeMenu}
-            variant="primary"
-          />
+          <Link
+            to="/admin/login"
+            className={`group relative py-2 text-[13px] font-medium tracking-wide transition-colors ${theme.controlText}`}
+          >
+            Admin
+            <span className="absolute inset-x-0 -bottom-0.5 h-px origin-left scale-x-0 bg-[#D6A85F] transition-transform duration-200 group-hover:scale-x-100" />
+          </Link>
+          <Link
+            to="/institute/register"
+            className={`group relative py-2 text-[13px] font-medium tracking-wide transition-colors ${theme.controlText}`}
+          >
+            Institute
+            <span className="absolute inset-x-0 -bottom-0.5 h-px origin-left scale-x-0 bg-[#D6A85F] transition-transform duration-200 group-hover:scale-x-100" />
+          </Link>
         </div>
 
         {/* Controls */}
@@ -253,31 +155,20 @@ export default function Navbar({
               {label}
             </Link>
           ))}
-
-          <div className="my-2 h-px bg-[#E4E9E4] dark:bg-[#2A3B36]" />
-
-          <RoleMenu
-            label={content.loginLabel}
-            action="login"
-            roles={content.roles}
-            mode={mode}
-            theme={theme}
-            openMenu={openRoleMenu}
-            setOpenMenu={setOpenRoleMenu}
-            onNavigate={closeMenu}
-          />
-
-          <RoleMenu
-            label={content.registerLabel}
-            action="register"
-            roles={content.roles}
-            mode={mode}
-            theme={theme}
-            openMenu={openRoleMenu}
-            setOpenMenu={setOpenRoleMenu}
-            onNavigate={closeMenu}
-            variant="primary"
-          />
+          <Link
+            onClick={closeMenu}
+            className={`border-l-2 border-transparent px-3 py-3 text-sm font-medium transition-colors hover:border-[#D6A85F] ${theme.controlText} ${theme.controlHover}`}
+            to="/admin/login"
+          >
+            Admin
+          </Link>
+          <Link
+            onClick={closeMenu}
+            className={`border-l-2 border-transparent px-3 py-3 text-sm font-medium transition-colors hover:border-[#D6A85F] ${theme.controlText} ${theme.controlHover}`}
+            to="/institute/register"
+          >
+            Institute
+          </Link>
         </div>
       </div>
     </header>

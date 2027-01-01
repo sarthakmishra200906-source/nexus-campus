@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { validateSiteConfig } from '../../../config/siteConfigValidation.js'
+import { defaultSiteConfig } from '../../../config/siteConfig.js'
+import { useAuth } from '../../auth/context/useAuth.js'
 
 const editablePages = [
   { id: 'landing', label: 'Landing page' },
@@ -76,8 +78,6 @@ function PagePreview({ pageId, page }) {
           <nav className="flex flex-wrap items-center gap-3 border-b border-neutral-800 pb-4">
             <strong className="text-white">{page.brand.first} <span className="text-orange-400">{page.brand.second}</span></strong>
             {page.navbar.links.map((link, index) => <span key={`nav-${index}`} className="text-sm text-neutral-300">{link.label}</span>)}
-            <span className="text-sm text-neutral-300">{page.navbar.loginLabel}</span>
-            <span className="text-sm text-neutral-300">{page.navbar.registerLabel}</span>
           </nav>
           <div className="mt-6">
             <strong className="text-white">{page.brand.first} <span className="text-orange-400">{page.brand.second}</span></strong>
@@ -149,6 +149,8 @@ function PagePreview({ pageId, page }) {
 }
 
 export default function AdminContentPage() {
+  const { logout } = useAuth()
+  const navigate = useNavigate()
   const [draft, setDraft] = useState(null)
   const [activePage, setActivePage] = useState('contact')
   const [loadError, setLoadError] = useState('')
@@ -161,16 +163,17 @@ export default function AdminContentPage() {
 
     async function loadConfig() {
       try {
-        const response = await fetch('/__dev-config')
+        const response = await fetch('/api/site-content')
         const result = await response.json()
         if (!response.ok) {
           throw new Error(result.error || 'Could not load the site content.')
         }
-        const errors = validateSiteConfig(result)
+        const content = result.content ?? defaultSiteConfig
+        const errors = validateSiteConfig(content)
         if (errors.length > 0) {
           throw new Error(errors[0])
         }
-        if (isMounted) setDraft(result)
+        if (isMounted) setDraft(content)
       } catch (error) {
         if (isMounted) setLoadError(error.message)
       }
@@ -282,8 +285,8 @@ export default function AdminContentPage() {
     setSaveMessage('')
 
     try {
-      const response = await fetch('/__dev-config', {
-        method: 'POST',
+      const response = await fetch('/api/site-content', {
+        method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(draft),
       })
@@ -291,8 +294,8 @@ export default function AdminContentPage() {
       if (!response.ok) {
         throw new Error(result.error || 'Could not save the site content.')
       }
-      setDraft(result)
-      setSaveMessage('Saved to src/config/siteConfig.json. Commit that config change to include it in your PR.')
+      setDraft(result.content)
+      setSaveMessage('Saved to the local MongoDB database.')
     } catch (error) {
       setSaveError(error.message)
     } finally {
@@ -306,11 +309,27 @@ export default function AdminContentPage() {
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-orange-400">Nexus Campus</p>
-            <h1 className="mt-1 text-xl font-bold text-white">Admin portal</h1>
+            <h1 className="mt-1 text-xl font-bold text-white">Website content editor</h1>
           </div>
-          <Link className="rounded-lg border border-neutral-700 px-4 py-2 text-sm font-semibold text-neutral-200 transition hover:border-orange-500 hover:text-orange-300" to="/">
-            Back to website
-          </Link>
+          <div className="flex gap-2">
+            <Link className="rounded-lg border border-neutral-700 px-4 py-2 text-sm font-semibold text-neutral-200 transition hover:border-orange-500 hover:text-orange-300" to="/admin">
+              Back to dashboard
+            </Link>
+            <button
+              type="button"
+              onClick={async () => {
+                try {
+                  await logout()
+                  navigate('/')
+                } catch (error) {
+                  setSaveError(error.message)
+                }
+              }}
+              className="rounded-lg border border-neutral-700 px-4 py-2 text-sm font-semibold text-neutral-200 transition hover:border-orange-500 hover:text-orange-300"
+            >
+              Sign out
+            </button>
+          </div>
         </div>
       </header>
 
@@ -318,10 +337,7 @@ export default function AdminContentPage() {
         <div className="mb-8">
           <h2 className="text-3xl font-bold text-white">Website content</h2>
           <p className="mt-2 max-w-3xl text-sm leading-6 text-neutral-400">
-            Edit landing-page sections, navigation, and public-page copy. Changes are saved to the local config file; review and commit the file to publish them.
-          </p>
-          <p className="mt-3 inline-flex rounded-full border border-orange-500/30 bg-orange-500/10 px-3 py-1 text-xs font-semibold text-orange-300">
-            Development only · no database or production write endpoint
+            Edit landing-page sections, navigation, and public-page copy. Changes are stored in the local MongoDB database and immediately appear on the public site.
           </p>
         </div>
 
@@ -456,11 +472,6 @@ export default function AdminContentPage() {
                         <legend className="px-2 font-semibold text-orange-300">Brand and navbar</legend>
                         <TextField label="Brand first part" value={page.brand.first} maxLength={60} onChange={(value) => updateSiteField('brand', 'first', value)} />
                         <TextField label="Brand second part" value={page.brand.second} maxLength={60} onChange={(value) => updateSiteField('brand', 'second', value)} />
-                        <TextField label="Login menu label" value={page.navbar.loginLabel} maxLength={60} onChange={(value) => updateSiteField('navbar', 'loginLabel', value)} />
-                        <TextField label="Register menu label" value={page.navbar.registerLabel} maxLength={60} onChange={(value) => updateSiteField('navbar', 'registerLabel', value)} />
-                        {page.navbar.roles.map((role, index) => (
-                          <TextField key={`navbar-role-${index}`} label={`Role option ${index + 1}`} value={role.label} maxLength={80} onChange={(value) => updateSiteItem('navbar', 'roles', index, 'label', value)} />
-                        ))}
                         {page.navbar.links.map((link, index) => (
                           <fieldset key={`navbar-link-${index}`} className="space-y-3 rounded-lg border border-neutral-800 p-4">
                             <legend className="px-2 text-sm font-semibold text-neutral-300">Navbar link {index + 1}</legend>

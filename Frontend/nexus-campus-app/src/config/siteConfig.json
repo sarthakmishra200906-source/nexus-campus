@@ -13,22 +13,6 @@
         "label": "Features",
         "to": "/#features"
       }
-    ],
-    "loginLabel": "Login",
-    "registerLabel": "Register",
-    "roles": [
-      {
-        "label": "Student",
-        "value": "student"
-      },
-      {
-        "label": "Teacher",
-        "value": "teacher"
-      },
-      {
-        "label": "Batch Coordinator",
-        "value": "batch-coordinator"
-      }
     ]
   },
   "footer": {
@@ -191,10 +175,6 @@
       {
         "question": "Who is Nexus Campus for?",
         "answer": "Nexus Campus is being designed for students, teachers, and batch coordinators."
-      },
-      {
-        "question": "How do I choose a portal?",
-        "answer": "Use Login or Register in the navigation and choose the role that matches your campus responsibilities."
       },
       {
         "question": "Who can help with campus access?",

@@ -1,4 +1,4 @@
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { BrowserRouter, Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import Navbar from '../shared/components/layout/Navbar.jsx'
 import Footer from '../shared/components/layout/Footer.jsx'
@@ -7,10 +7,16 @@ import TermsAndConditionsPage from '../features/public/pages/TermsAndConditionsP
 import PrivacyPolicyPage from '../features/public/pages/PrivacyPolicyPage.jsx'
 import ContactPage from '../features/public/pages/ContactPage.jsx'
 import FAQPage from '../features/public/pages/FAQPage.jsx'
-import AuthPage from '../features/auth/pages/AuthPage.jsx'
-import PortalWorkInProgressPage from '../features/portals/pages/PortalWorkInProgressPage.jsx'
+import InstitutePortalPage from '../features/institute/pages/InstitutePortalPage.jsx'
+import HelpdeskPortalPage from '../features/helpdesk/pages/HelpdeskPortalPage.jsx'
+import RequireUser from '../features/auth/components/RequireUser.jsx'
+import AuthProvider from '../features/auth/context/AuthContext.jsx'
+import LoginPage from '../features/auth/pages/LoginPage.jsx'
+import InstituteRegistrationPage from '../features/institute/pages/InstituteRegistrationPage.jsx'
+import AdminHomePage from '../features/admin/pages/AdminHomePage.jsx'
 import { getTheme } from '../shared/theme.js'
 import { defaultSiteConfig, mergeSiteConfig } from '../config/siteConfig.js'
+import { apiRequest } from '../features/auth/services/authApi.js'
 
 const AdminContentPage = lazy(() => import('../features/admin/pages/AdminContentPage.jsx'))
 
@@ -31,6 +37,21 @@ function ScrollHandler() {
   return null
 }
 
+function InstitutePortalRoute({ mode, theme }) {
+  const { slug } = useParams()
+  const loginPath = `/institutes/${encodeURIComponent(slug)}/login`
+
+  // Unauthenticated portal visits return to this institute's own sign-in page.
+  return (
+    <RequireUser
+      roles={['institute_admin', 'student', 'teacher', 'batch_coordinator']}
+      loginPath={loginPath}
+    >
+      <InstitutePortalPage mode={mode} theme={theme} />
+    </RequireUser>
+  )
+}
+
 function AppContent({
   mode,
   isDark,
@@ -40,25 +61,60 @@ function AppContent({
   footerLinks,
   copyrightText,
   siteConfig,
-  onLogin,
-  onRegister,
+  siteContentError,
 }) {
   const location = useLocation()
   const { pathname } = location
   const path = pathname.replace(/\/+$/, '') || '/'
 
-  if (path === '/admin') {
-    if (!import.meta.env.DEV) return <Navigate to="/" replace />
+  const isWorkspacePath = path === '/admin'
+    || path.startsWith('/admin/')
+    || path === '/helpdesk'
+    || path === '/institute'
+    || path.startsWith('/institute/')
+    || path.startsWith('/institutes/')
+    || path === '/portal'
+
+  // Workspace routes use their own auth layout instead of the public site navigation.
+  if (isWorkspacePath) {
     return (
-      <Suspense fallback={<div className="min-h-screen bg-neutral-950 p-6 text-neutral-300">Loading admin portal…</div>}>
-        <AdminContentPage />
+      <Suspense fallback={<div className={`grid min-h-screen place-items-center ${theme.pageBackground} ${theme.pageText}`}>Loading workspace…</div>}>
+        <Routes>
+          <Route path="/admin/login" element={<LoginPage audience="admin" />} />
+          <Route
+            path="/admin"
+            element={(
+              <RequireUser roles={['super_admin', 'admin']} loginPath="/admin/login">
+                <AdminHomePage mode={mode} theme={theme} />
+              </RequireUser>
+            )}
+          />
+          <Route
+            path="/admin/content"
+            element={(
+              <RequireUser roles={['super_admin']} loginPath="/admin/login">
+                <AdminContentPage />
+              </RequireUser>
+            )}
+          />
+          <Route path="/institute/login" element={<Navigate to="/institute/register" replace />} />
+          <Route path="/institute/register" element={<InstituteRegistrationPage />} />
+          <Route path="/institutes/:slug/login" element={<LoginPage audience="institute" />} />
+          <Route path="/institutes/:slug/portal" element={<InstitutePortalRoute mode={mode} theme={theme} />} />
+          <Route
+            path="/helpdesk"
+            element={(
+              <RequireUser roles={['helpdesk']} loginPath="/admin/login">
+                <HelpdeskPortalPage mode={mode} theme={theme} />
+              </RequireUser>
+            )}
+          />
+          <Route path="/portal" element={<Navigate to="/institute/register" replace />} />
+          <Route path="/institute" element={<Navigate to="/institute/register" replace />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
       </Suspense>
     )
-  }
-
-  if (path.startsWith('/portal/')) {
-    const name = typeof location.state?.name === 'string' ? location.state.name : 'there'
-    return <PortalWorkInProgressPage mode={mode} theme={theme} name={name} />
   }
 
   return (
@@ -73,38 +129,17 @@ function AppContent({
         navigationLinks={navigationLinks}
       />
       <main className="flex flex-1 flex-col">
+        {siteContentError && (
+          <p role="status" className="bg-amber-50 px-5 py-2 text-center text-xs text-amber-950">
+            Live website content is unavailable; showing the bundled content for now.
+          </p>
+        )}
         <Routes>
           <Route path="/" element={<LandingPage mode={mode} theme={theme} content={siteConfig.landing} />} />
           <Route path="/terms" element={<TermsAndConditionsPage mode={mode} theme={theme} />} />
           <Route path="/privacy" element={<PrivacyPolicyPage mode={mode} theme={theme} content={siteConfig.privacy} />} />
           <Route path="/contact" element={<ContactPage mode={mode} theme={theme} content={siteConfig.contact} />} />
           <Route path="/faq" element={<FAQPage mode={mode} theme={theme} content={siteConfig.faq} />} />
-          <Route
-            path="/login"
-            element={(
-              <AuthPage
-                variant="login"
-                mode={mode}
-                theme={theme}
-                roles={siteConfig.navbar.roles}
-                onLogin={onLogin}
-                onRegister={onRegister}
-              />
-            )}
-          />
-          <Route
-            path="/register"
-            element={(
-              <AuthPage
-                variant="register"
-                mode={mode}
-                theme={theme}
-                roles={siteConfig.navbar.roles}
-                onLogin={onLogin}
-                onRegister={onRegister}
-              />
-            )}
-          />
           <Route path="*" element={<LandingPage mode={mode} theme={theme} content={siteConfig.landing} />} />
         </Routes>
       </main>
@@ -135,13 +170,35 @@ export default function App({
   footerLinks,
   copyrightText,
   siteConfig: siteConfigOverrides,
-  onLogin,
-  onRegister,
 }) {
   const [mode, setMode] = useState(getInitialMode)
   const isDark = mode === 'dark'
   const theme = getTheme(mode, themeOverrides)
-  const siteConfig = mergeSiteConfig(siteConfigOverrides ?? defaultSiteConfig)
+  const [siteConfig, setSiteConfig] = useState(
+    () => mergeSiteConfig(siteConfigOverrides ?? defaultSiteConfig),
+  )
+  const [siteContentError, setSiteContentError] = useState('')
+
+  useEffect(() => {
+    let isMounted = true
+    apiRequest('/api/site-content')
+      .then((result) => {
+        if (!isMounted) return
+        if (result.content) {
+          setSiteConfig(mergeSiteConfig(result.content))
+        } else if (siteConfigOverrides) {
+          setSiteConfig(mergeSiteConfig(siteConfigOverrides))
+        }
+        setSiteContentError('')
+      })
+      .catch(() => {
+        if (isMounted) setSiteContentError('unavailable')
+      })
+
+    return () => {
+      isMounted = false
+    }
+  }, [siteConfigOverrides])
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', isDark)
@@ -154,19 +211,20 @@ export default function App({
 
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL}>
-      <ScrollHandler />
-      <AppContent
-        mode={mode}
-        isDark={isDark}
-        onModeChange={toggleMode}
-        theme={theme}
-        navigationLinks={navigationLinks}
-        footerLinks={footerLinks}
-        copyrightText={copyrightText}
-        siteConfig={siteConfig}
-        onLogin={onLogin}
-        onRegister={onRegister}
-      />
+      <AuthProvider>
+        <ScrollHandler />
+        <AppContent
+          mode={mode}
+          isDark={isDark}
+          onModeChange={toggleMode}
+          theme={theme}
+          navigationLinks={navigationLinks}
+          footerLinks={footerLinks}
+          copyrightText={copyrightText}
+          siteConfig={siteConfig}
+          siteContentError={siteContentError}
+        />
+      </AuthProvider>
     </BrowserRouter>
   )
 }

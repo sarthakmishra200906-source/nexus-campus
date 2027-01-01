@@ -128,6 +128,19 @@ export const themes = {
   },
 }
 
+export const workspaceStyles = {
+  page: 'bg-background text-foreground',
+  surface: 'border border-border bg-surface',
+  subtleSurface: 'bg-soft',
+  border: 'border-border',
+  textBody: 'text-foreground/80',
+  textMuted: 'text-muted',
+  textAccent: 'text-primary',
+  input: 'mt-2 w-full rounded-xl border border-border bg-surface px-4 py-3 text-sm text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/20',
+  primaryButton: 'bg-primary text-primary-foreground hover:opacity-90',
+  secondaryButton: 'border border-border text-foreground hover:bg-soft',
+}
+
 export function getTheme(mode = 'dark', overrides = {}) {
   const baseTheme = mode === 'light' ? themes.light : themes.dark
 

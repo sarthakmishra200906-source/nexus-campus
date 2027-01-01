@@ -16,12 +16,6 @@ export default function TermsAndConditionsPage({ mode = 'dark', theme: themeOver
         </p>
       </section>
       <section>
-        <h2 className={`text-lg font-semibold ${theme.textPrimary}`}>Accounts and roles</h2>
-        <p className="mt-2">
-          Keep your sign-in details private and use the portal role that matches your campus responsibilities. Your institution may provide additional account guidance.
-        </p>
-      </section>
-      <section>
         <h2 className={`text-lg font-semibold ${theme.textPrimary}`}>Respectful use</h2>
         <p className="mt-2">
           Do not use the service to disrupt others, share unauthorized material, or access information that you are not permitted to see.

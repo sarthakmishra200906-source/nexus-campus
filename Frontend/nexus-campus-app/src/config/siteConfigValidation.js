@@ -64,8 +64,6 @@ export function validateSiteConfig(config) {
   if (!isRecord(config.navbar)) {
     errors.push('navbar must be an object.')
   } else {
-    validateText(errors, 'navbar.loginLabel', config.navbar.loginLabel, 60)
-    validateText(errors, 'navbar.registerLabel', config.navbar.registerLabel, 60)
     validateList(errors, 'navbar.links', config.navbar.links, 0, 12, (listErrors, path, link) => {
       if (!isRecord(link)) {
         listErrors.push(`${path} must be an object.`)
@@ -73,17 +71,6 @@ export function validateSiteConfig(config) {
       }
       validateText(listErrors, `${path}.label`, link.label, 80)
       validateInternalPath(listErrors, `${path}.to`, link.to)
-    })
-    validateList(errors, 'navbar.roles', config.navbar.roles, 1, 10, (listErrors, path, role) => {
-      if (!isRecord(role)) {
-        listErrors.push(`${path} must be an object.`)
-        return
-      }
-      validateText(listErrors, `${path}.label`, role.label, 80)
-      validateText(listErrors, `${path}.value`, role.value, 80)
-      if (typeof role.value === 'string' && !/^[a-z0-9-]+$/.test(role.value)) {
-        listErrors.push(`${path}.value must use lowercase letters, numbers, and hyphens.`)
-      }
     })
   }
 
