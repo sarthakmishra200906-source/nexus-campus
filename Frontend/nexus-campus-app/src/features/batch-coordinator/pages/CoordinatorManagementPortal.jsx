@@ -263,6 +263,7 @@ export default function CoordinatorManagementPortal({
       mode={mode}
       onModeChange={onModeChange}
       workspaceSwitch={{ label: 'Open my teaching portal', onClick: onSwitchToTeaching }}
+      transitionKey={`${activeView}:${activeProgramId}:${dateKey(selectedDate)}`}
     >
       <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
         <div>

@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { validateSiteConfig } from '../../../config/siteConfigValidation.js'
 import { defaultSiteConfig } from '../../../config/siteConfig.js'
 import { useAuth } from '../../auth/context/useAuth.js'
+import { ViewTransition } from '../../../shared/components/layout/TransitionFeedback.jsx'
 
 const editablePages = [
   { id: 'landing', label: 'Landing page' },
@@ -375,7 +376,8 @@ export default function AdminContentPage() {
               ))}
             </nav>
 
-            <div className="grid items-start gap-6 xl:grid-cols-2">
+            <ViewTransition transitionKey={activePage} className="grid items-start gap-6 xl:grid-cols-2">
+              <>
               <section className="rounded-2xl border border-neutral-800 bg-neutral-900/70 p-5 sm:p-6">
                 <h2 className="text-lg font-bold text-white">Edit {editablePages.find((item) => item.id === activePage)?.label}</h2>
                 <div className="mt-5 space-y-4">
@@ -463,7 +465,7 @@ export default function AdminContentPage() {
                           Add reason
                         </button>
                       </fieldset>
-                    </div>
+                      </div>
                   )}
 
                   {activePage === 'navigation' && (
@@ -586,7 +588,8 @@ export default function AdminContentPage() {
               </section>
 
               <PagePreview pageId={activePage} page={page} />
-            </div>
+              </>
+            </ViewTransition>
           </>
         )}
       </main>

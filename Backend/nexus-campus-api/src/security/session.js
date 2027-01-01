@@ -5,7 +5,7 @@ export const SESSION_MAX_AGE_MS = 8 * 60 * 60 * 1000
 
 export function issueSession(response, user, config) {
   const token = jwt.sign(
-    { sub: user._id.toString() },
+    { sub: user._id.toString(), pv: user.passwordVersion ?? 0 },
     config.sessionSecret,
     { expiresIn: '8h', issuer: 'nexus-campus-api', audience: 'nexus-campus-web' },
   )

@@ -18,6 +18,14 @@ export async function connectToMongo(uri) {
       { unique: true, sparse: true },
     ),
     database.collection('instituteApplications').createIndex({ email: 1 }, { unique: true }),
+    database.collection('passwordResetRequests').createIndex(
+      { targetUserId: 1 },
+      {
+        unique: true,
+        partialFilterExpression: { isOpen: true },
+        name: 'one_open_password_reset_per_user',
+      },
+    ),
   ])
 
   return database

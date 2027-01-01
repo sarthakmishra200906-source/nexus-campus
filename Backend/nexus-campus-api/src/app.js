@@ -4,6 +4,7 @@ import helmet from 'helmet'
 import authRoutes from './routes/authRoutes.js'
 import contentRoutes from './routes/contentRoutes.js'
 import instituteRoutes from './routes/instituteRoutes.js'
+import passwordResetRoutes from './routes/passwordResetRoutes.js'
 import superAdminRoutes from './routes/superAdminRoutes.js'
 
 export function createApp(config) {
@@ -19,6 +20,7 @@ export function createApp(config) {
     response.json({ status: 'ok' })
   })
   app.use('/api/auth', authRoutes)
+  app.use('/api/password-resets', passwordResetRoutes)
   app.use('/api/institute', instituteRoutes)
   app.use('/api/super-admin', superAdminRoutes)
   app.use('/api', contentRoutes)

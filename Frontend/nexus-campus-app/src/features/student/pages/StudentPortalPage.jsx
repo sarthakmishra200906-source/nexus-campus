@@ -357,6 +357,7 @@ export default function StudentPortalPage({
       onSignOut={handleSignOut}
       mode={mode}
       onModeChange={onModeChange}
+      transitionKey={`${activeView}:${dateKey(selectedDate)}`}
     >
       <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
         <div>

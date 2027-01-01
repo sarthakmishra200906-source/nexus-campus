@@ -27,7 +27,9 @@ export default function InstituteDashboardPage({
   const [error, setError] = useState('')
   const isLoading = users === null
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [resettingAccountId, setResettingAccountId] = useState('')
   const [issuedCredentials, setIssuedCredentials] = useState(null)
+  const [resetCredentials, setResetCredentials] = useState(null)
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [role, setRole] = useState('student')
@@ -79,7 +81,23 @@ export default function InstituteDashboardPage({
     } finally {
       setIsSubmitting(false)
     }
+  }
 
+  async function resetCampusPassword(account) {
+    setError('')
+    setResetCredentials(null)
+    setResettingAccountId(account.id)
+    try {
+      const result = await apiRequest(
+        `/api/institute/users/${encodeURIComponent(account.id)}/reset-password`,
+        { method: 'POST' },
+      )
+      setResetCredentials(result)
+    } catch (resetError) {
+      setError(resetError.message)
+    } finally {
+      setResettingAccountId('')
+    }
   }
 
   async function handleSignOut() {
@@ -183,6 +201,20 @@ export default function InstituteDashboardPage({
               Open institute portal
             </Link>
           </div>
+          {resetCredentials && (
+            <section className="mt-5 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <h3 className="font-semibold">Copy this temporary password now</h3>
+                  <p className="mt-1">{resetCredentials.message}</p>
+                </div>
+                <button type="button" onClick={() => setResetCredentials(null)} className="font-semibold underline">Dismiss</button>
+              </div>
+              <p className="mt-3"><strong>Name:</strong> {resetCredentials.user.name}</p>
+              <p className="mt-1 break-all"><strong>Email:</strong> {resetCredentials.credentials.email}</p>
+              <p className="mt-1 break-all font-mono"><strong>Temporary password:</strong> {resetCredentials.credentials.password}</p>
+            </section>
+          )}
           {isLoading ? (
             <p role="status" className={`mt-5 text-sm ${workspaceStyles.textBody}`}>Loading campus accounts…</p>
           ) : users.length === 0 ? (
@@ -192,9 +224,21 @@ export default function InstituteDashboardPage({
               {users.map((account) => (
                 <article key={account.id} className="flex flex-wrap items-center justify-between gap-3 py-3 text-sm">
                   <span className="font-medium">{account.name} <span className={`font-normal ${workspaceStyles.textMuted}`}>· {account.email}</span></span>
-                  <span className={`rounded-full px-3 py-1 text-xs font-semibold capitalize ${workspaceStyles.subtleSurface} ${workspaceStyles.textAccent}`}>
-                    {account.role.replaceAll('_', ' ')}
-                  </span>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <span className={`rounded-full px-3 py-1 text-xs font-semibold capitalize ${workspaceStyles.subtleSurface} ${workspaceStyles.textAccent}`}>
+                      {account.role.replaceAll('_', ' ')}
+                    </span>
+                    {campusRoles.some((campusRole) => campusRole.value === account.role) && (
+                      <button
+                        type="button"
+                        disabled={Boolean(resettingAccountId)}
+                        onClick={() => void resetCampusPassword(account)}
+                        className={`rounded-lg px-3 py-2 text-xs font-semibold disabled:opacity-50 ${workspaceStyles.secondaryButton}`}
+                      >
+                        {resettingAccountId === account.id ? 'Resetting…' : 'Reset password'}
+                      </button>
+                    )}
+                  </div>
                 </article>
               ))}
             </div>

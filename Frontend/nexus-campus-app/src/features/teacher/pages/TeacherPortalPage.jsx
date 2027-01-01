@@ -324,6 +324,7 @@ export default function TeacherPortalPage({
         label: 'Open coordinator portal',
         onClick: onSwitchWorkspace,
       } : undefined}
+      transitionKey={`${activeView}:${activeProgramId}:${dateKey(selectedDate)}`}
     >
       <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
         <div>

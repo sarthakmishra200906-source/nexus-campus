@@ -11,8 +11,8 @@ export async function requireUser(request, response, next) {
   }
 
   try {
-    const { sub } = verifySession(token, request.app.locals.config)
-    if (!ObjectId.isValid(sub)) {
+    const { sub, pv = 0 } = verifySession(token, request.app.locals.config)
+    if (!ObjectId.isValid(sub) || !Number.isInteger(pv) || pv < 0) {
       response.status(401).json({ error: 'Your session is invalid. Please sign in again.' })
       return
     }
@@ -24,6 +24,10 @@ export async function requireUser(request, response, next) {
     })
     if (!user) {
       response.status(401).json({ error: 'Your account is unavailable. Please sign in again.' })
+      return
+    }
+    if ((user.passwordVersion ?? 0) !== pv) {
+      response.status(401).json({ error: 'Your password has changed. Please sign in again.' })
       return
     }
 

@@ -1,5 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { workspaceStyles } from '../../theme.js'
+import useTransitionProgress from '../../hooks/useTransitionProgress.js'
+import { NavigationProgress, PageLoadingPlaceholder } from './TransitionFeedback.jsx'
 
 function PortalMark() {
   return (
@@ -9,34 +11,6 @@ function PortalMark() {
         <path d="M3 21H21" stroke="var(--accent)" strokeWidth="1.3" />
       </svg>
     </span>
-  )
-}
-
-function WorkspaceLoadingPlaceholder() {
-  return (
-    <div role="status" aria-label="Loading workspace content" className="animate-pulse space-y-6 py-2">
-      <span className="sr-only">Loading workspace content…</span>
-      <div className="space-y-3">
-        <div className="h-3 w-36 rounded bg-soft" />
-        <div className="h-8 w-64 max-w-full rounded bg-soft" />
-        <div className="h-4 w-80 max-w-full rounded bg-soft" />
-      </div>
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-        {[0, 1, 2].map((item) => (
-          <div key={item} className={`space-y-4 rounded-2xl p-5 ${workspaceStyles.surface}`}>
-            <div className="h-4 w-2/5 rounded bg-soft" />
-            <div className="h-7 w-3/5 rounded bg-soft" />
-            <div className="h-4 w-full rounded bg-soft" />
-            <div className="h-4 w-4/5 rounded bg-soft" />
-          </div>
-        ))}
-      </div>
-      <div className={`space-y-3 rounded-2xl p-5 ${workspaceStyles.surface}`}>
-        {[0, 1, 2, 3].map((item) => (
-          <div key={item} className="h-10 rounded-lg bg-soft" />
-        ))}
-      </div>
-    </div>
   )
 }
 
@@ -73,78 +47,29 @@ export default function PortalLayout({
   onModeChange,
   workspaceSwitch,
   isLoading = false,
+  transitionKey = activeView,
 }) {
   const [isNavigationOpen, setIsNavigationOpen] = useState(
     () => window.matchMedia('(min-width: 1024px)').matches,
   )
-  const [isNavigating, setIsNavigating] = useState(false)
-  const [progress, setProgress] = useState(0)
-  const [navigationId, setNavigationId] = useState(0)
-  const navigationStartedAt = useRef(0)
-  const progressTimer = useRef(null)
-  const isLoadingRef = useRef(isLoading)
+  const { isTransitioning, progress, startTransition } = useTransitionProgress(isLoading)
+  const previousTransitionKey = useRef(transitionKey)
   const instituteLabel = instituteName || 'Campus'
 
-  useEffect(() => {
-    isLoadingRef.current = isLoading
-  }, [isLoading])
-
-  useEffect(() => {
-    if (!isNavigating) return undefined
-
-    let timer
-    function completeWhenReady() {
-      const elapsed = Date.now() - navigationStartedAt.current
-      const minimumDuration = 650
-      const maximumProgressDuration = 8000
-      if (elapsed < minimumDuration || (isLoadingRef.current && elapsed < maximumProgressDuration)) {
-        timer = window.setTimeout(completeWhenReady, 150)
-        return
-      }
-      setProgress(100)
-      timer = window.setTimeout(() => {
-        setIsNavigating(false)
-        setProgress(0)
-      }, 180)
-    }
-
-    timer = window.setTimeout(completeWhenReady, 150)
-
-    return () => window.clearTimeout(timer)
-  }, [isNavigating, navigationId])
-
-  useEffect(() => () => window.clearTimeout(progressTimer.current), [])
+  useLayoutEffect(() => {
+    if (previousTransitionKey.current === transitionKey) return
+    previousTransitionKey.current = transitionKey
+    startTransition()
+  }, [startTransition, transitionKey])
 
   function navigateTo(view) {
-    if (view !== activeView) {
-      window.clearTimeout(progressTimer.current)
-      navigationStartedAt.current = Date.now()
-      setProgress(18)
-      setIsNavigating(true)
-      setNavigationId((currentId) => currentId + 1)
-      progressTimer.current = window.setTimeout(() => setProgress(82), 220)
-    }
     onNavigate?.(view)
     setIsNavigationOpen(false)
   }
 
   return (
     <div className={`min-h-screen ${workspaceStyles.page}`}>
-      {isNavigating && (
-        <div
-          role="progressbar"
-          aria-label="Loading workspace"
-          aria-valuemin="0"
-          aria-valuemax="100"
-          aria-valuenow={progress}
-          className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[3px] overflow-hidden"
-        >
-          <div
-            className="h-full bg-red-600 transition-[width] duration-300 ease-out"
-            style={{ width: `${progress}%` }}
-          />
-        </div>
-      )}
+      <NavigationProgress isActive={isTransitioning} progress={progress} label="Loading workspace" />
       <header className={`sticky top-0 z-40 border-b ${workspaceStyles.border} ${workspaceStyles.page} transition-colors`}>
         <div className="mx-auto grid min-h-[72px] max-w-[1680px] grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 sm:px-6">
           <button
@@ -259,9 +184,9 @@ export default function PortalLayout({
           </p>
         </aside>
 
-        <main className="min-w-0 flex-1" aria-busy={isNavigating || isLoading}>
+        <main className="min-w-0 flex-1" aria-busy={isTransitioning || isLoading}>
           <div key={activeView} className="workspace-enter mx-auto w-full max-w-[1440px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
-            {isNavigating || isLoading ? <WorkspaceLoadingPlaceholder /> : children}
+            {isTransitioning || isLoading ? <PageLoadingPlaceholder /> : children}
           </div>
         </main>
       </div>

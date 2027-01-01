@@ -1,4 +1,5 @@
 import { Router } from 'express'
+import { ObjectId } from 'mongodb'
 import { getDatabase } from '../db/mongo.js'
 import { requireRoles, requireUser } from '../middleware/requireUser.js'
 import {
@@ -6,6 +7,7 @@ import {
   hashPassword,
   normalizeEmail,
 } from '../security/passwords.js'
+import { resetUserPassword } from '../security/resetUserPassword.js'
 
 const learnerRoles = ['student', 'teacher', 'batch_coordinator']
 const router = Router()
@@ -95,6 +97,49 @@ router.get('/users', requireUser, requireRoles('institute_admin'), async (reques
         isActive: user.isActive,
         createdAt: user.createdAt,
       })),
+    })
+  } catch (error) {
+    next(error)
+  }
+})
+
+router.post('/users/:id/reset-password', requireUser, requireRoles('institute_admin'), async (request, response, next) => {
+  try {
+    if (!ObjectId.isValid(request.params.id)) {
+      response.status(400).json({ error: 'Invalid campus account id.' })
+      return
+    }
+
+    const users = getDatabase().collection('users')
+    const targetUser = await users.findOne({
+      _id: new ObjectId(request.params.id),
+      instituteId: request.institute._id,
+      role: { $in: learnerRoles },
+    })
+    if (!targetUser) {
+      response.status(404).json({ error: 'Campus account not found.' })
+      return
+    }
+
+    const password = await resetUserPassword(users, targetUser, {
+      instituteId: request.institute._id,
+      role: targetUser.role,
+    })
+    if (!password) {
+      response.status(409).json({ error: 'The account changed during reset. Please try again.' })
+      return
+    }
+
+    response.set('Cache-Control', 'no-store')
+    response.json({
+      user: {
+        id: targetUser._id.toString(),
+        name: targetUser.name,
+        email: targetUser.email,
+        role: targetUser.role,
+      },
+      credentials: { email: targetUser.email, password },
+      message: 'Password reset. Share this temporary password securely; it is shown only once.',
     })
   } catch (error) {
     next(error)

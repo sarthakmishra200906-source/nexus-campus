@@ -4,11 +4,14 @@ import { useAuth } from '../../auth/context/useAuth.js'
 import { apiRequest } from '../../auth/services/authApi.js'
 import { workspaceStyles } from '../../../shared/theme.js'
 import { appRouteUrl } from '../../../shared/utils/appRouteUrl.js'
+import { ViewTransition } from '../../../shared/components/layout/TransitionFeedback.jsx'
+import PasswordResetPanel from '../../auth/components/PasswordResetPanel.jsx'
 
 const tabs = [
   { id: 'requests', label: 'Institute requests' },
   { id: 'institutes', label: 'Institute access' },
   { id: 'staff', label: 'Platform accounts' },
+  { id: 'password-resets', label: 'Password resets' },
 ]
 
 const roleLabels = {
@@ -253,9 +256,7 @@ export default function SuperAdminDashboardPage() {
           }}
         />
 
-        {isLoading ? (
-          <p role="status" className={`py-10 text-sm ${workspaceStyles.textBody}`}>Loading platform data…</p>
-        ) : (
+        <ViewTransition transitionKey={activeTab} isLoading={isLoading}>
           <section className={`mt-5 rounded-2xl p-5 sm:p-7 ${workspaceStyles.surface}`}>
             {activeTab === 'requests' && (
               <>
@@ -366,8 +367,10 @@ export default function SuperAdminDashboardPage() {
                 </div>
               </>
             )}
+
+            {activeTab === 'password-resets' && <PasswordResetPanel allowDirectReset />}
           </section>
-        )}
+        </ViewTransition>
       </div>
     </main>
   )

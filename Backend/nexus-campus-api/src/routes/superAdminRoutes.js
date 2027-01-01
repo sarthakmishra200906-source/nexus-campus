@@ -7,6 +7,7 @@ import {
   hashPassword,
   normalizeEmail,
 } from '../security/passwords.js'
+import { resetUserPassword } from '../security/resetUserPassword.js'
 
 const staffRoles = ['super_admin', 'admin', 'helpdesk']
 const router = Router()
@@ -168,6 +169,7 @@ router.post('/institute-requests/:id/approve', async (request, response, next) =
       },
     )
 
+    response.set('Cache-Control', 'no-store')
     response.json({
       institute: serializeInstitute({ ...institute, _id: instituteId }),
       credentials: { email: application.email, password },
@@ -255,6 +257,46 @@ router.get('/users', async (request, response, next) => {
       .sort({ createdAt: -1 })
       .toArray()
     response.json({ users: users.map(serializeUser) })
+  } catch (error) {
+    next(error)
+  }
+})
+
+router.post('/password-resets', async (request, response, next) => {
+  try {
+    const email = typeof request.body?.email === 'string'
+      ? normalizeEmail(request.body.email)
+      : ''
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) {
+      response.status(400).json({ error: 'Enter a valid account email address.' })
+      return
+    }
+
+    const users = getDatabase().collection('users')
+    const targetUser = await users.findOne({ email })
+    if (!targetUser) {
+      response.status(404).json({ error: 'No account exists for this email address.' })
+      return
+    }
+    const password = await resetUserPassword(users, targetUser)
+    if (!password) {
+      response.status(409).json({ error: 'The account changed during reset. Please try again.' })
+      return
+    }
+
+    response.set('Cache-Control', 'no-store')
+    response.json({
+      user: {
+        id: targetUser._id.toString(),
+        name: targetUser.name,
+        email: targetUser.email,
+        role: targetUser.role,
+      },
+      credentials: { email: targetUser.email, password },
+      message: request.user._id.equals(targetUser._id)
+        ? 'Your password was reset without approval. Sign out and sign back in with this temporary password.'
+        : 'Password reset without approval. Share this temporary password securely; it is shown only once.',
+    })
   } catch (error) {
     next(error)
   }

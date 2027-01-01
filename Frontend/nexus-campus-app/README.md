@@ -37,7 +37,7 @@ Institute approval creates a name-based slug and initial institute-admin credent
 
 ## Shared portal layout
 
-Student, teacher, batch-coordinator, and institute-admin workspaces use the reusable responsive shell in `src/shared/components/layout/PortalLayout.jsx`. It provides role-specific navigation, account controls, light/dark mode, mobile navigation, and a top progress bar with a skeleton on workspace-tab changes. Pass its optional `isLoading` prop to keep the skeleton visible while a view's API data loads; the progress bar always completes within eight seconds. Theme tokens are maintained in `src/shared/theme.js`.
+Student, teacher, batch-coordinator, and institute-admin workspaces use the reusable responsive shell in `src/shared/components/layout/PortalLayout.jsx`. It provides role-specific navigation, account controls, light/dark mode, mobile navigation, and a top progress bar with a skeleton on workspace-tab and schedule-filter changes. Route changes, coordinator workspace switches, and admin content tabs use the same feedback. Pass `isLoading` to keep a transition skeleton visible while view data loads; progress bars stop advancing after eight seconds even if loading continues. Shared transition behavior lives in `src/shared/hooks/useTransitionProgress.js` and `src/shared/components/layout/TransitionFeedback.jsx`. Theme tokens are maintained in `src/shared/theme.js`.
 
 ## Website content and theme
 
@@ -57,7 +57,7 @@ The bundled defaults are in `src/config/siteConfig.json`. A super admin can edit
 - `src/features/batch-coordinator` — teaching and management workspaces, syllabus overview, teacher directory, and extra-class planner
 - `src/features/timetable` — workbook template, parsing and validation, institute-scoped browser storage, schedule mapping, and import UI
 - `src/features/helpdesk` — work-in-progress helpdesk page
-- `src/shared` — shared portal layout, components, theme, and app URL helpers
+- `src/shared` — shared portal layout, components, transition hooks, theme, and app URL helpers
 
 ## GitHub Pages
 

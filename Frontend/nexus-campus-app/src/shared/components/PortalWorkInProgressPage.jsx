@@ -8,9 +8,11 @@ export default function PortalWorkInProgressPage({
   instituteName,
   theme: themeOverrides,
   onSignOut,
+  children,
 }) {
   const theme = getTheme(mode, themeOverrides)
   const navigate = useNavigate()
+  const hasChildren = Boolean(children)
 
   async function handleSignOut() {
     await onSignOut()
@@ -20,7 +22,7 @@ export default function PortalWorkInProgressPage({
   return (
     <main
       data-mode={mode}
-      className={`relative grid min-h-screen place-items-center px-6 text-center ${theme.pageBackground} ${theme.pageText}`}
+      className={`relative min-h-screen px-6 py-12 ${theme.pageBackground} ${theme.pageText}`}
     >
       {onSignOut && (
         <button
@@ -31,13 +33,16 @@ export default function PortalWorkInProgressPage({
           Sign out
         </button>
       )}
-      <div className="max-w-xl">
-        <p className={`text-xs font-semibold uppercase tracking-[0.18em] ${theme.accent}`}>{roleLabel}</p>
-        <h1 className={`mt-3 font-serif text-3xl font-semibold ${theme.textPrimary}`}>Work in progress</h1>
-        <p className={`mt-3 text-sm leading-6 ${theme.textBody}`}>
-          {instituteName ? `${instituteName} · ` : ''}Hello, {name}. This workspace is being prepared.
-        </p>
+      <div className={`${hasChildren ? 'mx-auto max-w-xl text-center' : 'grid min-h-[calc(100vh-6rem)] place-items-center text-center'}`}>
+        <div className="max-w-xl">
+          <p className={`text-xs font-semibold uppercase tracking-[0.18em] ${theme.accent}`}>{roleLabel}</p>
+          <h1 className={`mt-3 font-serif text-3xl font-semibold ${theme.textPrimary}`}>Work in progress</h1>
+          <p className={`mt-3 text-sm leading-6 ${theme.textBody}`}>
+            {instituteName ? `${instituteName} · ` : ''}Hello, {name}. This workspace is being prepared.
+          </p>
+        </div>
       </div>
+      {children && <section className="mx-auto mt-10 max-w-5xl">{children}</section>}
     </main>
   )
 }
