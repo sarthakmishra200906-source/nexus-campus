@@ -53,7 +53,7 @@ function CredentialNotice({ credentials, message, loginPath, onDismiss }) {
   )
 }
 
-export default function SuperAdminDashboardPage() {
+export default function SuperAdminDashboardPage({ mode = 'light', onModeChange }) {
   const { user, logout } = useAuth()
   const [activeTab, setActiveTab] = useState('requests')
   const [applications, setApplications] = useState(null)
@@ -205,6 +205,16 @@ export default function SuperAdminDashboardPage() {
             <Link to="/admin/content" className={`rounded-lg px-4 py-2 text-sm font-semibold ${workspaceStyles.secondaryButton}`}>
               Website content
             </Link>
+            {onModeChange && (
+              <button
+                type="button"
+                aria-label={`Switch to ${mode === 'dark' ? 'light' : 'dark'} mode`}
+                onClick={onModeChange}
+                className={`rounded-lg px-4 py-2 text-sm font-semibold ${workspaceStyles.secondaryButton}`}
+              >
+                {mode === 'dark' ? 'Light mode' : 'Dark mode'}
+              </button>
+            )}
             <button
               type="button"
               onClick={() => void logout().then(() => { window.location.href = '/' })}
@@ -256,7 +266,11 @@ export default function SuperAdminDashboardPage() {
           }}
         />
 
-        <ViewTransition transitionKey={activeTab} isLoading={isLoading}>
+        <ViewTransition
+          transitionKey={activeTab}
+          isLoading={isLoading}
+          placeholderVariant={`admin-${activeTab}`}
+        >
           <section className={`mt-5 rounded-2xl p-5 sm:p-7 ${workspaceStyles.surface}`}>
             {activeTab === 'requests' && (
               <>

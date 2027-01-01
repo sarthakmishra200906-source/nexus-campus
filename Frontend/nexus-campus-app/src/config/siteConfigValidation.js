@@ -47,6 +47,16 @@ function validateInternalPath(errors, path, value) {
   }
 }
 
+function validateAction(errors, path, action) {
+  if (!isRecord(action)) {
+    errors.push(`${path} must be an object.`)
+    return
+  }
+
+  validateText(errors, `${path}.label`, action.label, 80)
+  validateInternalPath(errors, `${path}.to`, action.to)
+}
+
 export function validateSiteConfig(config) {
   const errors = []
 
@@ -92,11 +102,13 @@ export function validateSiteConfig(config) {
   if (!isRecord(config.landing)) {
     errors.push('landing must be an object.')
   } else {
-    const { hero, about, features, whyUs } = config.landing
+    const { hero, about, features, whyUs, payment } = config.landing
     if (!isRecord(hero)) {
       errors.push('landing.hero must be an object.')
     } else {
       validateText(errors, 'landing.hero.eyebrow', hero.eyebrow, 80)
+      validateAction(errors, 'landing.hero.primaryAction', hero.primaryAction)
+      validateAction(errors, 'landing.hero.secondaryAction', hero.secondaryAction)
       validateList(errors, 'landing.hero.slides', hero.slides, 1, 8, (listErrors, path, slide) => {
         if (!isRecord(slide)) {
           listErrors.push(`${path} must be an object.`)
@@ -109,6 +121,25 @@ export function validateSiteConfig(config) {
         if (typeof slide.interval !== 'number' || slide.interval < 1000 || slide.interval > 30000) {
           listErrors.push(`${path}.interval must be between 1000 and 30000 milliseconds.`)
         }
+      })
+    }
+
+    if (!isRecord(payment)) {
+      errors.push('landing.payment must be an object.')
+    } else {
+      validateText(errors, 'landing.payment.eyebrow', payment.eyebrow, 80)
+      validateText(errors, 'landing.payment.title', payment.title, 160)
+      validateText(errors, 'landing.payment.description', payment.description, 2000)
+      validateText(errors, 'landing.payment.note', payment.note, 500)
+      validateAction(errors, 'landing.payment.action', payment.action)
+      validateList(errors, 'landing.payment.steps', payment.steps, 1, 6, (listErrors, path, step) => {
+        if (!isRecord(step)) {
+          listErrors.push(`${path} must be an object.`)
+          return
+        }
+        validateText(listErrors, `${path}.id`, step.id, 80)
+        validateText(listErrors, `${path}.title`, step.title, 160)
+        validateText(listErrors, `${path}.description`, step.description, 1000)
       })
     }
 

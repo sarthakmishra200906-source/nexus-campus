@@ -1,7 +1,42 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { workspaceStyles } from '../../theme.js'
 import useTransitionProgress from '../../hooks/useTransitionProgress.js'
-import { NavigationProgress, PageLoadingPlaceholder } from './TransitionFeedback.jsx'
+import {
+  NavigationProgress,
+  PageLoadingPlaceholder,
+} from './TransitionFeedback.jsx'
+
+// Keep these keys aligned with the role-specific navigation item IDs.
+function getPlaceholderVariantForView(viewId, roleLabel) {
+  const isStudent = roleLabel === 'Student portal'
+  const isCoordinatorManagement = roleLabel === 'Batch coordinator'
+  const isTeachingPortal = roleLabel === 'Teacher portal' || roleLabel === 'Coordinator · teaching'
+
+  if (viewId === 'dashboard') {
+    if (isStudent) return 'student-dashboard'
+    if (isCoordinatorManagement) return 'coordinator-dashboard'
+    if (isTeachingPortal) return 'teacher-dashboard'
+  }
+  if (viewId === 'timetable') return isStudent ? 'student-timetable' : 'teacher-timetable'
+  if (viewId === 'exams') return isStudent ? 'student-exams' : 'teacher-exams'
+  if (viewId === 'teachers') return isStudent ? 'student-teachers' : 'coordinator-teachers'
+  if (viewId === 'syllabus') return isCoordinatorManagement ? 'coordinator-syllabus' : 'teacher-syllabus'
+
+  const variants = {
+    dashboard: 'dashboard',
+    timetable: 'student-timetable',
+    exams: 'student-exams',
+    teachers: 'student-teachers',
+    syllabus: 'teacher-syllabus',
+    leave: 'leave-form',
+    'my-leave': 'my-leave',
+    'teacher-leaves': 'teacher-leaves',
+    'extra-classes': 'extra-classes',
+    accounts: 'accounts',
+  }
+
+  return variants[viewId] ?? 'dashboard'
+}
 
 function PortalMark() {
   return (
@@ -48,6 +83,7 @@ export default function PortalLayout({
   workspaceSwitch,
   isLoading = false,
   transitionKey = activeView,
+  placeholderVariant,
 }) {
   const [isNavigationOpen, setIsNavigationOpen] = useState(
     () => window.matchMedia('(min-width: 1024px)').matches,
@@ -55,6 +91,7 @@ export default function PortalLayout({
   const { isTransitioning, progress, startTransition } = useTransitionProgress(isLoading)
   const previousTransitionKey = useRef(transitionKey)
   const instituteLabel = instituteName || 'Campus'
+  const loadingVariant = placeholderVariant ?? getPlaceholderVariantForView(activeView, roleLabel)
 
   useLayoutEffect(() => {
     if (previousTransitionKey.current === transitionKey) return
@@ -186,7 +223,7 @@ export default function PortalLayout({
 
         <main className="min-w-0 flex-1" aria-busy={isTransitioning || isLoading}>
           <div key={activeView} className="workspace-enter mx-auto w-full max-w-[1440px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
-            {isTransitioning || isLoading ? <PageLoadingPlaceholder /> : children}
+            {isTransitioning || isLoading ? <PageLoadingPlaceholder variant={loadingVariant} /> : children}
           </div>
         </main>
       </div>

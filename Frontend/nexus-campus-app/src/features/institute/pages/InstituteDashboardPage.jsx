@@ -117,6 +117,8 @@ export default function InstituteDashboardPage({
       userName={user.name}
       navigationItems={navigationItems}
       activeView={activeSection}
+      placeholderVariant={activeSection === 'timetable' ? 'timetable-import' : 'accounts'}
+      isLoading={activeSection === 'accounts' && isLoading}
       onNavigate={setActiveSection}
       onSignOut={handleSignOut}
       mode={mode}

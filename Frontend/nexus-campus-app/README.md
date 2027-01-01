@@ -17,7 +17,7 @@ Vite prints the local URL (normally `http://localhost:5173`).
 - `/institute/register` — submit an institute application for super-admin review.
 - `/admin/login` — sign in with platform credentials issued by a super admin.
 - `/admin` — super-admin dashboard; regular admin accounts see a work-in-progress page.
-- `/admin/content` — super-admin-only website content editor.
+- `/admin/content` — super-admin-only website content editor with a live preview and light/dark mode.
 - `/institutes/:slug/login` — institute-scoped sign-in link shared with the institute and its users.
 - `/institutes/:slug/portal` — protected institute portal. The account role selects the institute-admin, student, teacher, or batch-coordinator workspace.
 - `/helpdesk` — protected helpdesk work-in-progress page.
@@ -41,7 +41,9 @@ Student, teacher, batch-coordinator, and institute-admin workspaces use the reus
 
 ## Website content and theme
 
-The bundled defaults are in `src/config/siteConfig.json`. A super admin can edit the landing-page and public-site content at `/admin/content`. Content is rendered as text; visual styles and theme tokens are maintained in `src/shared/theme.js` and the relevant components. If the API is unavailable, the public site falls back to bundled content.
+The bundled defaults are in `src/config/siteConfig.json`. A super admin can edit the landing page, hero actions, informational payment model, navigation, and public-page content at `/admin/content`; the editor previews changes before saving. Content is rendered as text, while visual styles and theme tokens are maintained in `src/shared/theme.js` and the relevant components. The payment section describes the proposed initial institute setup, monthly student capacity, and enrollment growth only: prices, terms, and payment processing are not available yet. If the API is unavailable, the public site falls back to bundled content.
+
+Loading placeholders are selected by route or active workspace view in `src/shared/components/layout/TransitionFeedback.jsx`. Timetable views use a six-day spreadsheet-style grid, and the institute workbook importer uses a roster-preview table shape instead of the generic dashboard placeholder.
 
 ## Source layout
 
@@ -50,7 +52,7 @@ The bundled defaults are in `src/config/siteConfig.json`. A super admin can edit
 - `src/features/admin` — super-admin dashboard and content editor
 - `src/features/auth` — session context, login pages, and route guard
 - `src/features/institute` — application form, institute portal, account management, and coordinator leave-request inbox
-- `src/features/landing` — landing-page sections
+- `src/features/landing` — landing-page sections, including the informational payment-model section
 - `src/features/public` — contact, FAQ, privacy, and terms pages
 - `src/features/student` — student dashboard, calendar, and timetable
 - `src/features/teacher` — teacher dashboard, class timetable, exam duties, syllabus tracking, and demo leave requests

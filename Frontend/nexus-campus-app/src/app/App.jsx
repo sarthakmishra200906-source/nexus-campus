@@ -11,6 +11,7 @@ import InstitutePortalPage from '../features/institute/pages/InstitutePortalPage
 import HelpdeskPortalPage from '../features/helpdesk/pages/HelpdeskPortalPage.jsx'
 import RequireUser from '../features/auth/components/RequireUser.jsx'
 import AuthProvider from '../features/auth/context/AuthContext.jsx'
+import { useAuth } from '../features/auth/context/useAuth.js'
 import LoginPage from '../features/auth/pages/LoginPage.jsx'
 import InstituteRegistrationPage from '../features/institute/pages/InstituteRegistrationPage.jsx'
 import AdminHomePage from '../features/admin/pages/AdminHomePage.jsx'
@@ -54,6 +55,39 @@ function InstitutePortalRoute({ mode, onModeChange }) {
   )
 }
 
+function getRoutePlaceholderVariant(path, user) {
+  if (path === '/admin/content') return 'admin-content'
+  if (path === '/admin') {
+    if (user?.role === 'admin') return 'admin-wip'
+    return user?.role === 'super_admin' ? 'admin-dashboard' : 'login'
+  }
+  if (path === '/admin/login' || (path.startsWith('/institutes/') && path.endsWith('/login'))) {
+    return 'login'
+  }
+  if (
+    path === '/institute/register'
+    || path === '/institute/login'
+    || path === '/institute'
+    || path === '/portal'
+  ) {
+    return 'registration'
+  }
+  if (path === '/') return 'landing'
+  if (path === '/helpdesk') return user?.role === 'helpdesk' ? 'helpdesk' : 'login'
+  if (path.startsWith('/institutes/') && path.endsWith('/portal')) {
+    if (user?.role === 'student') return 'student-portal-route'
+    if (user?.role === 'teacher') return 'teacher-portal-route'
+    if (user?.role === 'batch_coordinator') return 'coordinator-portal-route'
+    if (user?.role === 'institute_admin') return 'institute-portal-route'
+    return 'login'
+  }
+  if (path === '/contact') return 'public-contact'
+  if (path === '/faq') return 'public-faq'
+  if (path === '/privacy') return 'public-privacy'
+  if (path === '/terms') return 'public-terms'
+  return 'landing'
+}
+
 function AppContent({
   mode,
   isDark,
@@ -66,11 +100,13 @@ function AppContent({
   siteContentError,
 }) {
   const location = useLocation()
+  const { user } = useAuth()
   const routeKey = `${location.pathname}${location.search}`
   const previousRouteKey = useRef(routeKey)
   const { isTransitioning, progress, startTransition } = useTransitionProgress()
   const { pathname } = location
   const path = pathname.replace(/\/+$/, '') || '/'
+  const routePlaceholderVariant = getRoutePlaceholderVariant(path, user)
 
   useLayoutEffect(() => {
     if (previousRouteKey.current === routeKey) return
@@ -92,20 +128,16 @@ function AppContent({
       <>
         <NavigationProgress isActive={isTransitioning} progress={progress} label="Loading page" />
         {isTransitioning ? (
-          <div className={`min-h-screen px-4 py-8 sm:px-6 ${theme.pageBackground} ${theme.pageText}`}>
-            <div className="mx-auto max-w-7xl">
-              <PageLoadingPlaceholder />
-            </div>
-          </div>
+          <PageLoadingPlaceholder variant={routePlaceholderVariant} />
         ) : (
-          <Suspense fallback={<PageLoadingPlaceholder />}>
+          <Suspense fallback={<PageLoadingPlaceholder variant={routePlaceholderVariant} />}>
             <Routes>
               <Route path="/admin/login" element={<LoginPage audience="admin" />} />
               <Route
                 path="/admin"
                 element={(
                   <RequireUser roles={['super_admin', 'admin']} loginPath="/admin/login">
-                    <AdminHomePage mode={mode} theme={theme} />
+                    <AdminHomePage mode={mode} theme={theme} onModeChange={onModeChange} />
                   </RequireUser>
                 )}
               />
@@ -113,7 +145,7 @@ function AppContent({
                 path="/admin/content"
                 element={(
                   <RequireUser roles={['super_admin']} loginPath="/admin/login">
-                    <AdminContentPage />
+                    <AdminContentPage mode={mode} onModeChange={onModeChange} />
                   </RequireUser>
                 )}
               />
@@ -153,9 +185,7 @@ function AppContent({
       />
       <main className="flex flex-1 flex-col">
         {isTransitioning ? (
-          <div className="mx-auto w-full max-w-7xl flex-1 px-5 py-8 sm:px-8 lg:px-10">
-            <PageLoadingPlaceholder />
-          </div>
+          <PageLoadingPlaceholder variant={routePlaceholderVariant} />
         ) : (
           <>
             {siteContentError && (

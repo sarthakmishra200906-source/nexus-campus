@@ -25,6 +25,8 @@ Open the URL printed by Vite (usually `http://localhost:5173`).
 
 The institute admin can issue student, teacher, and batch coordinator credentials. The student portal includes sample schedule views. The teacher portal includes sample multi-program timetables, exam duties, and a leave request form; batch coordinators can review those demo requests. Regular admin and helpdesk workspaces are still in progress. Teacher schedules are frontend demo data, and leave requests are stored in browser local storage rather than sent to the API.
 
+The public landing page describes the student, teacher, coordinator, and institute-admin workspaces, with an informational overview of the proposed enrollment-based payment model. Prices and payment processing are not available yet. Super admins can edit the landing-page and public-site copy, including the payment overview, at `/admin/content`.
+
 ## Frontend layout and checks
 
 The frontend is organized by feature under `Frontend/nexus-campus-app/src/features`; shared layout, UI, URL helpers, and theme tokens are under `src/shared`. See [the frontend README](Frontend/nexus-campus-app/README.md) for the detailed layout and routes.

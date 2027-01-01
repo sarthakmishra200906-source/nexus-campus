@@ -23,11 +23,9 @@ export default function BatchCoordinatorPortalPage({
     <>
       <NavigationProgress isActive={isTransitioning} progress={progress} label="Loading coordinator workspace" />
       {isTransitioning ? (
-        <div className="min-h-screen bg-background px-4 py-8 sm:px-6">
-          <div className="mx-auto max-w-7xl">
-            <PageLoadingPlaceholder />
-          </div>
-        </div>
+        <PageLoadingPlaceholder
+          variant={activeWorkspace === 'teaching' ? 'coordinator-teaching-workspace' : 'coordinator-workspace'}
+        />
       ) : activeWorkspace === 'teaching' ? (
         <TeacherPortalPage
           isBatchCoordinator

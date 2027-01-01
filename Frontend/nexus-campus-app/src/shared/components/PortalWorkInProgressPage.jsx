@@ -8,6 +8,7 @@ export default function PortalWorkInProgressPage({
   instituteName,
   theme: themeOverrides,
   onSignOut,
+  onModeChange,
   children,
 }) {
   const theme = getTheme(mode, themeOverrides)
@@ -24,14 +25,28 @@ export default function PortalWorkInProgressPage({
       data-mode={mode}
       className={`relative min-h-screen px-6 py-12 ${theme.pageBackground} ${theme.pageText}`}
     >
-      {onSignOut && (
-        <button
-          type="button"
-          onClick={() => void handleSignOut()}
-          className={`absolute right-6 top-6 border px-4 py-2 text-sm font-semibold ${theme.pageSurface} ${theme.textPrimary}`}
-        >
-          Sign out
-        </button>
+      {(onSignOut || onModeChange) && (
+        <div className="absolute right-6 top-6 flex gap-2">
+          {onModeChange && (
+            <button
+              type="button"
+              aria-label={`Switch to ${mode === 'dark' ? 'light' : 'dark'} mode`}
+              onClick={onModeChange}
+              className={`border px-4 py-2 text-sm font-semibold ${theme.pageSurface} ${theme.textPrimary}`}
+            >
+              {mode === 'dark' ? 'Light mode' : 'Dark mode'}
+            </button>
+          )}
+          {onSignOut && (
+            <button
+              type="button"
+              onClick={() => void handleSignOut()}
+              className={`border px-4 py-2 text-sm font-semibold ${theme.pageSurface} ${theme.textPrimary}`}
+            >
+              Sign out
+            </button>
+          )}
+        </div>
       )}
       <div className={`${hasChildren ? 'mx-auto max-w-xl text-center' : 'grid min-h-[calc(100vh-6rem)] place-items-center text-center'}`}>
         <div className="max-w-xl">

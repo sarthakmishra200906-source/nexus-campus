@@ -12,6 +12,10 @@
       {
         "label": "Features",
         "to": "/#features"
+      },
+      {
+        "label": "How it works",
+        "to": "/#payment"
       }
     ]
   },
@@ -43,69 +47,81 @@
   },
   "landing": {
     "hero": {
-      "eyebrow": "Nexus Campus",
+      "eyebrow": "A clearer way to run campus life",
+      "primaryAction": {
+        "label": "Register your institute",
+        "to": "/institute/register"
+      },
+      "secondaryAction": {
+        "label": "Explore the platform",
+        "to": "/#features"
+      },
       "slides": [
         {
           "id": "campus-1",
-          "title": "Your campus, all in one place.",
-          "description": "A welcoming space for students, teachers, and batch coordinators.",
+          "title": "Bring your campus schedule into one clear system.",
+          "description": "Give students, teachers, and coordinators one place to find classes, exams, and the details that keep an academic day moving.",
           "alt": "",
           "image": null,
-          "interval": 2000
+          "interval": 8500
         },
         {
           "id": "campus-2",
-          "title": "A stronger campus community.",
-          "description": "A shared place for the people who make campus life happen.",
+          "title": "The right information for every campus role.",
+          "description": "Role-based workspaces bring student schedules, teaching plans, and institute operations into a connected experience.",
           "alt": "",
           "image": null,
-          "interval": 4000
+          "interval": 8500
         },
         {
           "id": "campus-3",
-          "title": "Stay connected to campus.",
-          "description": "Nexus Campus brings your campus community together.",
+          "title": "Make everyday academic coordination easier to follow.",
+          "description": "Keep timetables, exam duties, syllabus updates, and campus access organized around the people who use them.",
           "alt": "",
           "image": null,
-          "interval": 6000
+          "interval": 8500
         }
       ]
     },
     "about": {
-      "eyebrow": "About Nexus Campus",
-      "title": "A shared space for campus life.",
-      "description": "Nexus Campus brings students, teachers, and batch coordinators into one welcoming community, making it easier to stay connected beyond the classroom.",
-      "rolesHeading": "Made for your campus",
+      "eyebrow": "One connected campus",
+      "title": "Built around the way an institute actually works.",
+      "description": "Nexus Campus brings schedules, academic coordination, and role-specific access into one institute workspace. Each person sees the information and tools relevant to their responsibilities.",
+      "rolesHeading": "A workspace for every role",
       "roles": [
         {
           "name": "Students",
-          "description": "A place to feel part of your campus community."
+          "description": "Check your weekly classes, upcoming sessions, exams, and teacher details."
         },
         {
           "name": "Teachers",
-          "description": "A way to stay connected with the people you teach."
+          "description": "Review teaching schedules across programs, exam duties, and syllabus progress."
         },
         {
           "name": "Batch coordinators",
-          "description": "A shared space to bring your batch together."
+          "description": "Keep an eye on class coverage, teacher availability, syllabus progress, and leave requests."
+        },
+        {
+          "name": "Institute administrators",
+          "description": "Manage campus access and publish timetable and roster information for your institute."
         }
       ]
     },
     "features": {
-      "eyebrow": "Campus portals",
-      "title": "A space for every campus role.",
-      "description": "Explore the student, teacher, and batch coordinator portals, each shaped around the needs of its community.",
+      "eyebrow": "Purpose-built workspaces",
+      "title": "The details people need, without the noise.",
+      "description": "Each portal is organized around real campus tasks, while a shared institute schedule keeps students and staff working from the same timetable.",
       "portals": [
         {
           "id": "student",
           "initials": "S",
           "role": "For students",
           "title": "Student portal",
-          "description": "A helpful place to keep up with campus life and stay connected.",
+          "description": "Know what is happening in your program and plan the week ahead.",
           "features": [
-            "Campus updates and notices",
-            "Course and learning resources",
-            "Connections with teachers and peers"
+            "Weekly class timetable and upcoming classes",
+            "Exam schedule and teacher details",
+            "Program, section, and coordinator information"
           ]
         },
         {
@@ -113,11 +129,11 @@
           "initials": "T",
           "role": "For teachers",
           "title": "Teacher portal",
-          "description": "A clear space to share information and connect with students.",
+          "description": "See your teaching commitments across the programs and sections you support.",
           "features": [
-            "Class information and resources",
-            "Announcements for students",
-            "A home for teaching materials"
+            "Multi-program timetable with assigned classes highlighted",
+            "Exam invigilation duties and leave requests",
+            "Topic-by-topic syllabus progress updates"
           ]
         },
         {
@@ -125,36 +141,75 @@
           "initials": "BC",
           "role": "For batch coordinators",
           "title": "Batch coordinator portal",
-          "description": "Tools to help keep your batch informed and organized.",
+          "description": "Coordinate a program with a view of classes, staff, and syllabus progress.",
           "features": [
-            "Batch-wide updates",
-            "Dates and activity coordination",
-            "Important messages in one place"
+            "Class timetable and teacher directory",
+            "Syllabus tracking and extra-class planning",
+            "Teacher leave review and coordinator leave requests"
+          ]
+        },
+        {
+          "id": "institute-admin",
+          "initials": "IA",
+          "role": "For institute administrators",
+          "title": "Institute operations",
+          "description": "Set up access and prepare the campus schedule for role-specific portals.",
+          "features": [
+            "Issue accounts for campus roles",
+            "Import and preview timetable workbooks",
+            "Publish institute-scoped schedule and roster data"
           ]
         }
       ]
     },
     "whyUs": {
-      "eyebrow": "Why Nexus Campus",
-      "title": "Campus life works better together.",
-      "description": "A campus is made of many roles and perspectives. Nexus Campus is designed to give them a shared place to connect.",
+      "eyebrow": "Designed for day-to-day coordination",
+      "title": "A more consistent view of the academic day.",
+      "description": "Bring schedule information and campus responsibilities into a shared structure, while keeping each workspace focused on its role.",
       "reasons": [
         {
           "id": "campus-focused",
-          "title": "Made for campus roles",
-          "description": "Student, teacher, and coordinator portals are shaped around the people who use them."
+          "title": "Organized by institute",
+          "description": "Each institute has its own portal and schedule context, with access designed around campus roles."
         },
         {
           "id": "connected",
-          "title": "One shared community",
-          "description": "Bring campus communication and everyday connections into one welcoming space."
+          "title": "One schedule, relevant views",
+          "description": "A published timetable can support student, teacher, and coordinator views without making every portal look the same."
         },
         {
           "id": "straightforward",
-          "title": "Simple to find your way",
-          "description": "Clear role choices help each person find the right place to get started."
+          "title": "A practical starting point",
+          "description": "Start with your institute timetable and roster, then give each person the access needed for their role."
         }
       ]
+    },
+    "payment": {
+      "eyebrow": "Getting started",
+      "title": "A payment model designed to scale with enrollment.",
+      "description": "The planned approach connects institute setup with a monthly plan based on the number of students your campus needs to support.",
+      "steps": [
+        {
+          "id": "institute-access",
+          "title": "Set up institute access",
+          "description": "After the agreed initial payment and setup, your institute receives its own portal credentials."
+        },
+        {
+          "id": "monthly-capacity",
+          "title": "Choose a student capacity",
+          "description": "A fixed monthly payment is based on the student capacity selected for your institute."
+        },
+        {
+          "id": "enrollment-growth",
+          "title": "Scale as enrollment grows",
+          "description": "If enrollment exceeds the selected capacity, the monthly total increases for each additional student."
+        }
+      ],
+      "action": {
+        "label": "Register your institute",
+        "to": "/institute/register"
+      },
+      "note": "Pricing, capacity limits, payment terms, and online payment setup are still being finalized. No prices or payment processing are available yet."
     }
   },
   "contact": {

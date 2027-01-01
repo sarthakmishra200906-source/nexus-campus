@@ -36,6 +36,14 @@ export function mergeSiteConfig(overrides) {
       hero: {
         ...defaultSiteConfig.landing.hero,
         ...(isRecord(overrides.landing?.hero) ? overrides.landing.hero : {}),
+        primaryAction: {
+          ...defaultSiteConfig.landing.hero.primaryAction,
+          ...(isRecord(overrides.landing?.hero?.primaryAction) ? overrides.landing.hero.primaryAction : {}),
+        },
+        secondaryAction: {
+          ...defaultSiteConfig.landing.hero.secondaryAction,
+          ...(isRecord(overrides.landing?.hero?.secondaryAction) ? overrides.landing.hero.secondaryAction : {}),
+        },
         slides: mergeItems(defaultSiteConfig.landing.hero.slides, overrides.landing?.hero?.slides),
       },
       about: {
@@ -60,6 +68,15 @@ export function mergeSiteConfig(overrides) {
         ...defaultSiteConfig.landing.whyUs,
         ...(isRecord(overrides.landing?.whyUs) ? overrides.landing.whyUs : {}),
         reasons: mergeItems(defaultSiteConfig.landing.whyUs.reasons, overrides.landing?.whyUs?.reasons),
+      },
+      payment: {
+        ...defaultSiteConfig.landing.payment,
+        ...(isRecord(overrides.landing?.payment) ? overrides.landing.payment : {}),
+        action: {
+          ...defaultSiteConfig.landing.payment.action,
+          ...(isRecord(overrides.landing?.payment?.action) ? overrides.landing.payment.action : {}),
+        },
+        steps: mergeItems(defaultSiteConfig.landing.payment.steps, overrides.landing?.payment?.steps),
       },
     },
     contact: {
