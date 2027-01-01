@@ -1,16 +1,35 @@
-import { useAuth } from '../../auth/context/useAuth.js'
-import PortalWorkInProgressPage from '../../../shared/components/PortalWorkInProgressPage.jsx'
+import { useState } from 'react'
+import TeacherPortalPage from '../../teacher/pages/TeacherPortalPage.jsx'
+import CoordinatorManagementPortal from './CoordinatorManagementPortal.jsx'
 
-export default function BatchCoordinatorPortalPage({ mode, theme }) {
-  const { user, logout } = useAuth()
+export default function BatchCoordinatorPortalPage({
+  mode = 'light',
+  onModeChange,
+  scheduleData = null,
+  timetableError = '',
+}) {
+  const [activeWorkspace, setActiveWorkspace] = useState('coordinator')
+
+  if (activeWorkspace === 'teaching') {
+    return (
+      <TeacherPortalPage
+        isBatchCoordinator
+        onSwitchWorkspace={() => setActiveWorkspace('coordinator')}
+        mode={mode}
+        onModeChange={onModeChange}
+        scheduleData={scheduleData}
+        timetableError={timetableError}
+      />
+    )
+  }
+
   return (
-    <PortalWorkInProgressPage
+    <CoordinatorManagementPortal
+      onSwitchToTeaching={() => setActiveWorkspace('teaching')}
       mode={mode}
-      theme={theme}
-      name={user.name}
-      roleLabel="Batch coordinator workspace"
-      instituteName={user.institute?.name}
-      onSignOut={logout}
+      onModeChange={onModeChange}
+      scheduleData={scheduleData}
+      timetableError={timetableError}
     />
   )
 }

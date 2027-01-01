@@ -9,7 +9,15 @@ Nexus Campus is a multi-institute schedule management system for institute commu
 1. A visitor opens the public landing page and submits an institute application.
 2. A super admin reviews the application, approves it, and receives an institute-specific sign-in link and initial institute-admin credentials.
 3. The institute admin signs in through that link and issues student, teacher, or batch-coordinator credentials.
-4. The account role determines the workspace shown after sign-in. Student, teacher, batch coordinator, admin, and helpdesk workspaces are intentionally marked work in progress.
+4. The account role determines the workspace shown after sign-in. The student portal has schedule, calendar, exam, and teacher views, including a seven-day upcoming-class view. Teachers have class and exam schedules, a seven-day upcoming-class view, syllabus progress tracking, and a demo leave form. Batch coordinators can switch between a teacher workspace and a management workspace for their program, where they review syllabus progress, plan extra classes, and decide teacher leave requests. A coordinator can request leave from the institute admin, who can approve or decline with a message. Regular admin and helpdesk workspaces remain work in progress.
+5. An institute admin can download the timetable workbook template, upload a workbook, preview validation, and publish its classes, exams, and student mappings to role-specific views.
+
+## Frontend schedule import
+
+- The workbook contains `Classes`, `Exams`, and `Students` sheets. Keep the template's sheet names and first-row headers; the template includes field instructions.
+- Student rows map sign-in email to program, section, and year. Teacher and coordinator emails can be included for reliable assignment matching.
+- Imports are demo-only: parsed schedules are persisted in browser local storage scoped to the institute slug and are not uploaded to the API. Sample schedules remain the fallback when no workbook has been imported.
+- The shared responsive role portal shell is `Frontend/nexus-campus-app/src/shared/components/layout/PortalLayout.jsx`; shared theme tokens live in `src/shared/theme.js`.
 
 ## Frontend map
 
@@ -19,8 +27,13 @@ Nexus Campus is a multi-institute schedule management system for institute commu
 - `src/features/auth` — session context, sign-in, and route protection
 - `src/features/admin` — super-admin access management and website content editor; regular admin workspace is WIP
 - `src/features/institute` — registration, institute portal, and institute-admin account issuance
-- `src/features/student`, `src/features/teacher`, `src/features/batch-coordinator`, `src/features/helpdesk` — role-specific WIP entry pages
-- `src/shared` — reusable components, theme, and deployment-aware app URL helper
+- `src/features/student` — student dashboard with sample class and exam timetables
+- `src/features/teacher` — sample multi-program teaching timetable, exam duties, sequential syllabus tracking, and local demo leave requests
+- `src/features/batch-coordinator` — teacher workspace plus batch management, syllabus overview, extra-class planning, and coordinator leave applications
+- `src/features/institute` — institute-admin portal, account issuance, and coordinator leave-request inbox
+- `src/features/timetable` — workbook import, validation, demo persistence, and role schedule mapping
+- `src/features/helpdesk` — work-in-progress helpdesk page
+- `src/shared` — reusable portal layout, components, theme, and deployment-aware app URL helper
 
 ## Backend context
 
@@ -30,7 +43,8 @@ Nexus Campus is a multi-institute schedule management system for institute commu
 
 - Preserve the existing landing-page design; add only the navigation or content changes needed for the access flow.
 - Institute sign-in uses `/institutes/:slug/login`. Keep the slug check on the API and the portal route so accounts cannot cross institute boundaries.
-- Do not build out role dashboards until requested; keep the specified pages as work in progress.
+- Student and teacher schedules are mock frontend data. Syllabus progress, extra-class plans, and leave requests use browser local storage scoped by institute; they are not persisted by the API.
+- Keep regular admin and helpdesk pages as work in progress until requested.
 - Keep frontend documentation focused on frontend usage and structure. Do not add backend progress updates to README files.
 
 ## Local commands

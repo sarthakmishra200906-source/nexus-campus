@@ -23,7 +23,7 @@ Open the URL printed by Vite (usually `http://localhost:5173`).
 - `/institutes/:slug/portal` — protected institute workspace; the signed-in account's role selects its page
 - `/helpdesk` — protected helpdesk workspace
 
-The institute admin can issue student, teacher, and batch coordinator credentials. Those role pages, along with the regular admin and helpdesk pages, are currently work in progress.
+The institute admin can issue student, teacher, and batch coordinator credentials. The student portal includes sample schedule views. The teacher portal includes sample multi-program timetables, exam duties, and a leave request form; batch coordinators can review those demo requests. Regular admin and helpdesk workspaces are still in progress. Teacher schedules are frontend demo data, and leave requests are stored in browser local storage rather than sent to the API.
 
 ## Frontend layout and checks
 

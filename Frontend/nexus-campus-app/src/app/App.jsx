@@ -37,7 +37,7 @@ function ScrollHandler() {
   return null
 }
 
-function InstitutePortalRoute({ mode, theme }) {
+function InstitutePortalRoute({ mode, onModeChange }) {
   const { slug } = useParams()
   const loginPath = `/institutes/${encodeURIComponent(slug)}/login`
 
@@ -47,7 +47,7 @@ function InstitutePortalRoute({ mode, theme }) {
       roles={['institute_admin', 'student', 'teacher', 'batch_coordinator']}
       loginPath={loginPath}
     >
-      <InstitutePortalPage mode={mode} theme={theme} />
+      <InstitutePortalPage key={slug} mode={mode} onModeChange={onModeChange} />
     </RequireUser>
   )
 }
@@ -100,7 +100,7 @@ function AppContent({
           <Route path="/institute/login" element={<Navigate to="/institute/register" replace />} />
           <Route path="/institute/register" element={<InstituteRegistrationPage />} />
           <Route path="/institutes/:slug/login" element={<LoginPage audience="institute" />} />
-          <Route path="/institutes/:slug/portal" element={<InstitutePortalRoute mode={mode} theme={theme} />} />
+          <Route path="/institutes/:slug/portal" element={<InstitutePortalRoute mode={mode} onModeChange={onModeChange} />} />
           <Route
             path="/helpdesk"
             element={(

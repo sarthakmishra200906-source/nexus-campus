@@ -1,17 +1,28 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../auth/context/useAuth.js'
 import { apiRequest } from '../../auth/services/authApi.js'
 import { workspaceStyles } from '../../../shared/theme.js'
+import PortalLayout from '../../../shared/components/layout/PortalLayout.jsx'
 import { appRouteUrl } from '../../../shared/utils/appRouteUrl.js'
+import CoordinatorLeaveInbox from '../components/CoordinatorLeaveInbox.jsx'
+import TimetableImportPanel from '../../timetable/components/TimetableImportPanel.jsx'
 
 const campusRoles = [
   { value: 'student', label: 'Student' },
   { value: 'teacher', label: 'Teacher' },
   { value: 'batch_coordinator', label: 'Batch coordinator' },
 ]
-export default function InstituteDashboardPage() {
+export default function InstituteDashboardPage({
+  mode = 'light',
+  onModeChange,
+  scheduleData = null,
+  timetableError = '',
+  onTimetableImport,
+}) {
   const { user, logout } = useAuth()
+  const navigate = useNavigate()
+  const [activeSection, setActiveSection] = useState('accounts')
   const [users, setUsers] = useState(null)
   const [error, setError] = useState('')
   const isLoading = users === null
@@ -20,6 +31,10 @@ export default function InstituteDashboardPage() {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [role, setRole] = useState('student')
+  const navigationItems = [
+    { id: 'accounts', label: 'Campus accounts', icon: 'accounts' },
+    { id: 'timetable', label: 'Timetable & roster', icon: 'upload' },
+  ]
 
   const fetchUsers = useCallback(() => apiRequest('/api/institute/users'), [])
 
@@ -64,22 +79,60 @@ export default function InstituteDashboardPage() {
     } finally {
       setIsSubmitting(false)
     }
+
+  }
+
+  async function handleSignOut() {
+    setError('')
+    try {
+      await logout()
+      navigate('/', { replace: true })
+    } catch (signOutError) {
+      setError(signOutError.message)
+    }
   }
 
   return (
-    <main className={`min-h-screen px-4 py-6 sm:px-8 lg:px-12 ${workspaceStyles.page}`}>
-      <div className="mx-auto max-w-6xl">
-        <header className={`flex flex-wrap items-center justify-between gap-4 border-b pb-5 ${workspaceStyles.border}`}>
+    <PortalLayout
+      roleLabel="Institute administrator"
+      instituteName={user.institute?.name}
+      userName={user.name}
+      navigationItems={navigationItems}
+      activeView={activeSection}
+      onNavigate={setActiveSection}
+      onSignOut={handleSignOut}
+      mode={mode}
+      onModeChange={onModeChange}
+    >
+      <div className="space-y-6">
+        <header className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className={`text-xs font-semibold uppercase tracking-[0.18em] ${workspaceStyles.textMuted}`}>Institute portal</p>
-            <h1 className="mt-1 font-serif text-3xl font-semibold">{user.institute?.name || 'Campus'}</h1>
-            <p className={`mt-1 text-sm ${workspaceStyles.textBody}`}>Manage credentials for your campus community.</p>
+            <p className={`text-xs font-semibold uppercase tracking-[0.16em] ${workspaceStyles.textAccent}`}>Institute operations</p>
+            <h1 className="mt-2 font-serif text-2xl font-semibold sm:text-3xl">
+              {activeSection === 'accounts' ? 'Campus accounts' : 'Timetable & roster'}
+            </h1>
+            <p className={`mt-2 max-w-2xl text-sm leading-6 ${workspaceStyles.textMuted}`}>
+              {activeSection === 'accounts'
+                ? 'Issue secure access for students, teachers, and batch coordinators.'
+                : 'Publish one institute timetable workbook to the matching student, teacher, and batch coordinator portals.'}
+            </p>
           </div>
-          <button type="button" onClick={() => void logout().then(() => { window.location.href = '/' })} className={`rounded-lg px-4 py-2 text-sm font-semibold ${workspaceStyles.primaryButton}`}>
-            Sign out
-          </button>
+          <div className={`rounded-2xl px-4 py-3 text-sm ${workspaceStyles.subtleSurface}`}>
+            <span className={workspaceStyles.textMuted}>Schedule status</span>
+            <p className={`mt-1 font-semibold ${workspaceStyles.textBody}`}>
+              {scheduleData ? 'Published demo timetable' : 'Using sample schedule'}
+            </p>
+          </div>
         </header>
 
+        {(error || timetableError) && (
+          <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800 dark:border-red-800 dark:bg-red-950 dark:text-red-100">
+            {error || timetableError}
+          </p>
+        )}
+
+        {activeSection === 'accounts' && (
+          <>
         <section className={`mt-7 rounded-2xl p-5 sm:p-7 ${workspaceStyles.surface}`}>
           <h2 className="text-xl font-semibold">Issue campus credentials</h2>
           <p className={`mt-1 text-sm ${workspaceStyles.textMuted}`}>Accounts can be created only for this approved institute.</p>
@@ -103,7 +156,6 @@ export default function InstituteDashboardPage() {
             </button>
           </form>
 
-          {error && <p role="alert" className="mt-4 rounded-xl bg-red-50 p-4 text-sm text-red-800">{error}</p>}
           {issuedCredentials && (
             <section className="mt-5 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950">
               <h3 className="font-semibold">Copy these credentials now</h3>
@@ -148,7 +200,15 @@ export default function InstituteDashboardPage() {
             </div>
           )}
         </section>
+
+        <CoordinatorLeaveInbox instituteSlug={user.institute?.slug || ''} />
+          </>
+        )}
+
+        {activeSection === 'timetable' && (
+          <TimetableImportPanel scheduleData={scheduleData} onImport={onTimetableImport} />
+        )}
       </div>
-    </main>
+    </PortalLayout>
   )
 }
