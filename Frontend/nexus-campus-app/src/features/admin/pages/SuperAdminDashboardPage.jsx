@@ -56,15 +56,15 @@ function CredentialNotice({ credentials, message, loginPath, onDismiss }) {
 export default function SuperAdminDashboardPage({ mode = 'light', onModeChange }) {
   const { user, logout } = useAuth()
   const [activeTab, setActiveTab] = useState('requests')
-  const [applications, setApplications] = useState(null)
-  const [institutes, setInstitutes] = useState(null)
-  const [staff, setStaff] = useState(null)
+  const [applications, setApplications] = useState([])
+  const [institutes, setInstitutes] = useState([])
+  const [staff, setStaff] = useState([])
+  const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
   const [credentials, setCredentials] = useState(null)
   const [credentialMessage, setCredentialMessage] = useState('')
   const [credentialLoginPath, setCredentialLoginPath] = useState('')
-  const isLoading = applications === null || institutes === null || staff === null
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [staffName, setStaffName] = useState('')
   const [staffEmail, setStaffEmail] = useState('')
@@ -101,6 +101,9 @@ export default function SuperAdminDashboardPage({ mode = 'light', onModeChange }
         setApplications([])
         setInstitutes([])
         setStaff([])
+      })
+      .finally(() => {
+        if (isMounted) setIsLoading(false)
       })
     return () => {
       isMounted = false
