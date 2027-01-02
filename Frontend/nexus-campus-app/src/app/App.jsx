@@ -14,14 +14,14 @@ import AuthProvider from '../features/auth/context/AuthContext.jsx'
 import { useAuth } from '../features/auth/context/useAuth.js'
 import LoginPage from '../features/auth/pages/LoginPage.jsx'
 import InstituteRegistrationPage from '../features/institute/pages/InstituteRegistrationPage.jsx'
-import AdminHomePage from '../features/admin/pages/AdminHomePage.jsx'
+import AdminHomePage from '../features/platform-admin/pages/AdminHomePage.jsx'
 import { getTheme } from '../shared/theme.js'
 import { defaultSiteConfig, mergeSiteConfig } from '../config/siteConfig.js'
 import { apiRequest } from '../features/auth/services/authApi.js'
 import useTransitionProgress from '../shared/hooks/useTransitionProgress.js'
 import { NavigationProgress, PageLoadingPlaceholder } from '../shared/components/layout/TransitionFeedback.jsx'
 
-const AdminContentPage = lazy(() => import('../features/admin/pages/AdminContentPage.jsx'))
+const AdminContentPage = lazy(() => import('../features/platform-admin/pages/AdminContentPage.jsx'))
 
 
 function ScrollHandler() {

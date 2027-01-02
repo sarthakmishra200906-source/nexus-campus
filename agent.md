@@ -5,7 +5,7 @@
 - Product requirements and execution order: [NEXUS_CAMPUS_IMPLEMENTATION_PLAN.md](NEXUS_CAMPUS_IMPLEMENTATION_PLAN.md).
 - Current user-facing and startup overview: [README.md](README.md).
 - Frontend-specific behavior: [Frontend/nexus-campus-app/README.md](Frontend/nexus-campus-app/README.md).
-- The agreed near-term stages are local-first Stages 0–9. Start at Stage 0: inspect and document the repository. Do not edit application source, move/rename folders, or create seed/reset tooling until the audit findings are reviewed and the next task is agreed.
+- The agreed near-term stages are local-first Stages 0–9. Start at Stage 0: inspect and document the repository before behavior refactors or data tooling. Only proceed with a specifically user-approved, bounded structural move when a backup exists, behavior is preserved and focused checks pass; this is not completion of the audit.
 - Do not infer repository architecture from an unverified plan/pasted description. The current working tree is React/Vite plus Express/MongoDB. PostgreSQL/FastAPI is not an implemented backend here; treat it as a separate proposal unless its source is located and confirmed.
 - The implementation priority is frontend workflows. Until the team supplies and approves the actual database, use only the local MongoDB connection behind the existing API for synthetic development and tests.
 
@@ -67,12 +67,12 @@ Frontend/nexus-campus-app/src/
   app/            # App.jsx and route composition
   config/         # editable public-site defaults and validation
   features/
-    admin/ auth/ batch-coordinator/ helpdesk/
+    platform-admin/ auth/ batch-coordinator/ helpdesk/
     institute/ landing/ public/ student/ teacher/ timetable/
   shared/         # layouts, UI components, hooks, theme and utilities
 ```
 
-This is the current folder structure. The target feature-oriented layout is described in the implementation plan; treat it as a gradual destination, not a task to create all folders at once. Preserve current route behavior and existing work; move one responsibility only when its behavior is migrated and verified.
+This is the current folder structure. The current Super Admin pages have been moved from `features/admin` to `features/platform-admin`; route behavior is unchanged. The broader feature-oriented layout in the implementation plan remains a gradual destination, not a task to create all folders at once. Preserve current behavior and move one responsibility only when its workflow is migrated and verified.
 
 ## Current implementation facts and boundaries
 

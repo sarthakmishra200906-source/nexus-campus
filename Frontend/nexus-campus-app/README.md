@@ -53,11 +53,11 @@ Loading placeholders are selected by route or active workspace view in `src/shar
 
 ## Source layout
 
-This is the current source layout. The target feature-oriented structure in the root implementation plan is a gradual destination only; do not create empty folders or move files before the Stage 0 audit and an agreed migration task.
+This is the current source layout. `admin` was renamed to `platform-admin` as an approved, behavior-preserving structural slice. The broader target architecture remains gradual: do not create empty future-feature folders or move additional code before its workflow is audited and an agreed migration task is defined.
 
 - `src/app` — application shell and route definitions
 - `src/config` — bundled website content and validation
-- `src/features/admin` — super-admin dashboard and content editor
+- `src/features/platform-admin` — current super-admin dashboard and content editor
 - `src/features/auth` — session context, login pages, and route guard
 - `src/features/institute` — application form, institute portal, account management, and coordinator leave-request inbox
 - `src/features/landing` — landing-page sections, including the informational payment-model section

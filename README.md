@@ -6,7 +6,7 @@ Nexus Campus is a multi-institution academic platform prototype. The current rep
 
 See [NEXUS_CAMPUS_IMPLEMENTATION_PLAN.md](NEXUS_CAMPUS_IMPLEMENTATION_PLAN.md) for the agreed local-first stages and the long-term target roadmap.
 
-- Start with Stage 0: audit the current project and review the findings before changing source code, restructuring folders or creating seed/reset tooling.
+- Start with Stage 0 before behavior refactors, new data tooling or broad folder migrations. A specifically approved, bounded structural move may proceed only with a backup, preserved behavior and targeted checks; it does not count as completing the audit.
 - Keep implementation frontend-oriented. Until the actual database is supplied and approved, use only local MongoDB behind the existing API for synthetic development and testing.
 - The browser communicates with the API; it must never connect directly to MongoDB or receive database credentials.
 - Clearly identify demo/simulated features. A local demonstration is not proof of production-grade authentication, authorization, privacy or security.
@@ -31,13 +31,13 @@ NEXUS-CAMPUS/
 │       └── src/
 │           ├── app/          # application/router
 │           ├── config/       # public-site configuration
-│           ├── features/     # current feature areas
+│           ├── features/     # current feature areas, including platform-admin
 │           └── shared/       # layouts, components, theme and utilities
 ├── agent.md                 # coding-agent handoff and repository guidance
 └── NEXUS_CAMPUS_IMPLEMENTATION_PLAN.md
 ```
 
-This is the current layout, not the proposed future module structure. The feature inventory and recommendations are to be produced during Stage 0 before any restructuring.
+This is the current layout, not the complete proposed future module structure. The current Super Admin pages live in `features/platform-admin`; other areas remain where implemented until their workflows are audited and migrated in focused slices.
 
 ## Local development
 

@@ -77,7 +77,7 @@ The frontend uses its existing `/api` Vite proxy to reach the local API. Local `
 
 ### Immediate implementation sequence while the actual database is pending
 
-The agreed local-first Stage 0–9 sequence below controls near-term work. Start with the audit and review findings before changing source code, creating seed/reset scripts or moving folders. The broader platform capability roadmap later in this document describes the destination, not permission to skip the agreed stages.
+The agreed local-first Stage 0–9 sequence below controls near-term work. Start with audit and review findings before behavior refactors or seed/reset scripts. A specifically approved, bounded structural move may preserve behavior before the full audit is complete, but it must be backed up, tested and documented; it does not waive the Stage 0 review. The broader platform capability roadmap later in this document describes the destination, not permission to skip the agreed stages.
 
 ### Agreed starting decisions and team-lead review
 
@@ -352,7 +352,7 @@ Frontend/nexus-campus-app/src/
 
 ### Folder migration rules
 
-- Keep current `features/institute`, `features/admin`, `features/auth` and `features/timetable` working while extracting a feature. Rename only when the matching behavior is migrated and the move has a focused diff.
+- Keep current `features/institute`, `features/platform-admin`, `features/auth` and `features/timetable` working while extracting a feature. The existing Super Admin pages were moved from `features/admin` to `features/platform-admin` as one bounded structural slice; routes and behavior were preserved. Rename or split other areas only when their matching workflows are migrated and the move has a focused diff.
 - Keep API route handlers thin as new services are introduced; centralize shared tenant/permission checks and input validation. Do not create separate duplicate business logic in UI and API.
 - Give each feature ownership of its screens, API client/service, schemas/types and focused tests. Place genuinely reusable elements in `shared`; avoid a generic abstraction for one consumer.
 - Maintain one documented API contract and role/permission vocabulary shared across frontend and backend.
@@ -397,7 +397,7 @@ Frontend/nexus-campus-app/src/
   test/                    # cross-feature integration and E2E setup if agreed
 ```
 
-Map existing feature areas gradually: `features/landing` and `features/public` remain public; `features/institute` is split by responsibility into gateway, setup and membership only when migrated; `features/admin` becomes platform-admin slices; `features/auth` remains the source during the identity migration; `features/timetable` retains the current import demo until the production scheduling slice replaces it; student, teacher and coordinator workspaces are retained, migrated or deferred by the Phase 0 inventory.
+Map existing feature areas gradually: `features/landing` and `features/public` remain public; `features/institute` is split by responsibility into gateway, setup and membership only when migrated; `features/platform-admin` owns the current Super Admin pages and can gain reviewer/support slices when implemented; `features/auth` remains the source during the identity migration; `features/timetable` retains the current import demo until the production scheduling slice replaces it; student, teacher and coordinator workspaces are retained, migrated or deferred by the Phase 0 inventory.
 
 Apply the dependency direction `app -> features -> shared`. The app may compose features; a feature may consume shared infrastructure; a feature must not import another feature's private implementation. Cross-feature behavior must use a public feature contract or a shared domain contract. Shared UI must not encode one institution role's policy. Pages compose presentational components; feature services own feature API calls; hooks connect services to the UI; schemas own client validation; tests cover observable behavior. Keep API calls out of large page components.
 
