@@ -1,6 +1,6 @@
 # Nexus Campus Frontend
 
-The frontend is a React application built with Vite, React Router, and Tailwind CSS. It provides the public landing page, institute application flow, authenticated platform and institute routes, and role-specific workspaces.
+The frontend is a React application built with Vite, React Router, and Tailwind CSS. It provides the public landing page, current institute application flow, authenticated platform and institute routes, and role-specific demo workspaces. This describes the current prototype, not every future NEXUS CAMPUS capability.
 
 ## Development
 
@@ -22,7 +22,13 @@ Vite prints the local URL (normally `http://localhost:5173`).
 - `/institutes/:slug/portal` — protected institute portal. The account role selects the institute-admin, student, teacher, or batch-coordinator workspace.
 - `/helpdesk` — protected helpdesk work-in-progress page.
 
-Institute approval creates a name-based slug and initial institute-admin credentials. Institute admins can issue credentials for students, teachers, and batch coordinators. Their credentials are checked against the institute slug in the sign-in URL; users do not choose a role on the login form.
+In the current prototype, institute approval creates a name-based slug and initial institute-admin credentials. Institute admins can issue credentials for students, teachers, and batch coordinators. Their credentials are checked against the institute slug in the sign-in URL; users do not choose a role on the login form. This is existing prototype behavior, not the target onboarding design: the implementation plan calls for separate institution approval, nominee verification, secure invitation/activation and institution membership creation. Do not describe that target flow as implemented until it is delivered and tested.
+
+## API and data boundary
+
+The frontend sends requests through relative `/api` paths. During local development, Vite proxies these requests to the local Express API at `http://127.0.0.1:4000`. The browser must never connect directly to MongoDB or contain database credentials. MongoDB setup belongs to the backend and is local-only for synthetic development/testing until the team provides and approves the actual database. See the root [README](../../README.md) for the local API + MongoDB startup sequence.
+
+Screens backed by sample data or browser local storage are demo workflows, not API-persisted production features. When new screens are built before their API is available, use clearly identified synthetic fixtures behind feature services so they can be replaced by API calls without moving database concerns into React components.
 
 ## Student and staff demos
 
@@ -46,6 +52,8 @@ The bundled defaults are in `src/config/siteConfig.json`. A super admin can edit
 Loading placeholders are selected by route or active workspace view in `src/shared/components/layout/TransitionFeedback.jsx`. Timetable views use a six-day spreadsheet-style grid, and the institute workbook importer uses a roster-preview table shape instead of the generic dashboard placeholder.
 
 ## Source layout
+
+This is the current source layout. The target feature-oriented structure in the root implementation plan is a gradual destination only; do not create empty folders or move files before the Stage 0 audit and an agreed migration task.
 
 - `src/app` — application shell and route definitions
 - `src/config` — bundled website content and validation
@@ -71,3 +79,7 @@ The production Vite base and React Router basename support the `/nexus-campus/` 
 npm run lint
 npm run build
 ```
+
+## Roadmap
+
+The local-first execution stages, current-vs-target boundaries and approved folder migration rules are maintained in the root [NEXUS_CAMPUS_IMPLEMENTATION_PLAN.md](../../NEXUS_CAMPUS_IMPLEMENTATION_PLAN.md). Stage 0 is the repository audit; do not restructure the frontend before its findings are reviewed.
